@@ -247,7 +247,7 @@ def page(lang):
 <a class="skip" href="#main">{L(T('Przejdź do treści','Skip to content'))}</a>
 <header class="site-head"><div class="wrap">
  <a class="brand" href="{'/' if lang=='pl' else '/en/'}" aria-label="HELIMAC MATERIALS – {L(T('strona główna','home'))}">
-  <img src="/assets/img/logo-dark-320.webp" srcset="/assets/img/logo-dark-320.webp 320w, /assets/img/logo-dark-600.webp 600w" sizes="92px" width="92" height="41" alt="HELIMAC"><span>MATERIALS</span></a>
+  <img src="/assets/img/logo-dark-320.webp" srcset="/assets/img/logo-dark-320.webp 320w, /assets/img/logo-dark-600.webp 600w" sizes="92px" width="92" height="41" alt="HELIMAC"><span>MATERIALS<small>{L(T('druk 3D','3D printing'))}</small></span></a>
  <nav class="nav" id="nav" aria-label="{L(T('Główne menu','Main menu'))}"><ul>{nav_items}</ul></nav>
  <div class="lang" aria-label="{L(T('Język','Language'))}">{lang_switch}</div>
  <button class="menu-btn" aria-expanded="false" aria-controls="nav">{L(T('Menu','Menu'))}</button>
@@ -257,7 +257,7 @@ def page(lang):
 <!-- 01 Hero -->
 <section class="hero"><div class="wrap hero-grid">
  <div>
-  <p class="kicker">ADVANCED PHOTOPOLYMERS &amp; COMPOSITES</p>
+  <p class="kicker">{L(T('MATERIAŁY DO DRUKU 3D','MATERIALS FOR 3D PRINTING'))} · ADVANCED PHOTOPOLYMERS &amp; COMPOSITES</p>
   <h1>{L(T('Materiały, które poszerzają możliwości druku 3D.','Materials that expand the possibilities of 3D printing.'))}</h1>
   <p class="lead">{L(T('HELIMAC MATERIALS to polska inicjatywa badawczo-rozwojowa poświęcona zaawansowanym fotopolimerom i kompozytom. Badamy potencjał wysokolepkich formulacji, nowych matryc polimerowych oraz dodatków funkcjonalnych dla nowej generacji druku 3D. Naszym celem jest przejście od drukowania modeli do wytwarzania materiałów dopasowanych do rzeczywistych zastosowań inżynierskich.','HELIMAC MATERIALS is a Polish research and development initiative focused on advanced photopolymers and composites. We explore high-viscosity formulations, new polymer matrices and functional additives for next-generation 3D printing. Our goal is to move beyond visual prototypes towards materials engineered for real-world applications.'))}</p>
   <div class="cta-row">
