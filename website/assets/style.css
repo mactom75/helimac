@@ -301,3 +301,7 @@ th { font-family: inherit; font-size: .8rem; letter-spacing: 0; font-weight: 600
 .lms-steps h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
 .lms-steps p { margin: 0; color: var(--muted); font-size: .95rem; }
 @media (max-width: 860px) { .diagram.lms { grid-template-columns: 1fr; } }
+.hero-solo h1 { max-width: 16ch; }
+.hero-solo .lead { max-width: 46rem; }
+.panel-materials .panel-svg svg { width: 78%; transform: translateY(-16%); opacity: .55; }
+@media (max-width: 860px) { .panel-materials .panel-svg svg { width: 70%; transform: translateY(-22%); } }

@@ -161,14 +161,14 @@ def home_main(lang, L):
   <span class="panel-credit">{L(T('Wizualizacja koncepcji HeliMac, 2013–2015','HeliMac concept visualisation, 2013–2015'))}</span>
  </a>""")
     panels.append(f"""<a class="panel panel-materials" href="{mat}">
-  <div class="panel-bg panel-svg" aria-hidden="true">{hero_svg().format(title='')}</div>
+  <div class="panel-bg panel-svg" aria-hidden="true">{lms_loop_svg()}</div>
   <div class="panel-txt">
    <p class="panel-tag">Advanced Photopolymers &amp; Composites</p>
    <h2>Materials<span>{L(T('druk 3D','3D printing'))}</span></h2>
    <p>{L(T('Wysokolepkie fotopolimery utwardzane światłem UV i kompozyty do druku 3D w technologii LMS.','High-viscosity UV-curable photopolymers and composites for 3D printing with LMS technology.'))}</p>
    <span class="btn btn-primary">{enter}</span>
   </div>
-  <span class="panel-credit">{L(T('Wizualizacja koncepcyjna','Conceptual visualisation'))}</span>
+  <span class="panel-credit">{L(T('Zasada działania LMS – schemat','LMS principle – diagram'))}</span>
  </a>""")
     return f"""<h1 class="visually-hidden">HELIMAC</h1>
 <div class="split{' two' if len(panels) == 2 else ''}">{''.join(panels)}</div>"""
@@ -339,8 +339,8 @@ def page(lang, kind):
 
     materials_html = f"""<nav class="subnav" aria-label="{L(T('Sekcje HELIMAC MATERIALS','HELIMAC MATERIALS sections'))}"><div class="wrap"><ul>{subnav}</ul></div></nav>
 <!-- 01 Hero -->
-<section class="hero"><div class="wrap hero-grid">
- <div>
+<section class="hero"><div class="wrap">
+ <div class="hero-solo">
   <p class="kicker">Advanced Photopolymers &amp; Composites</p>
   <h1>{L(T('Materiały, które poszerzają możliwości druku 3D.','Materials that expand the possibilities of 3D printing.'))}</h1>
   <p class="lead">{L(T('HELIMAC MATERIALS to polska inicjatywa badawczo-rozwojowa poświęcona zaawansowanym fotopolimerom i kompozytom. Badamy potencjał wysokolepkich formulacji, nowych matryc polimerowych oraz dodatków funkcjonalnych dla nowej generacji druku 3D. Naszym celem jest przejście od drukowania modeli do wytwarzania materiałów dopasowanych do rzeczywistych zastosowań inżynierskich.','HELIMAC MATERIALS is a Polish research and development initiative focused on advanced photopolymers and composites. We explore high-viscosity formulations, new polymer matrices and functional additives for next-generation 3D printing. Our goal is to move beyond visual prototypes towards materials engineered for real-world applications.'))}</p>
@@ -350,8 +350,6 @@ def page(lang, kind):
   </div>
   <p class="badge">{L(T('Badania i rozwój – projekt w toku','Research and development – work in progress'))}</p>
  </div>
- <figure class="hero-figure">{hero_svg().format(title=e(L(T('Gęsty fotopolimer o konsystencji pasty na cienkiej membranie','Dense paste-like photopolymer on a thin membrane'))))}
-  <figcaption>{L(T('Wizualizacja koncepcyjna, nie zdjęcie produktu','Conceptual visualisation, not a product photo'))}</figcaption></figure>
 </div></section>
 
 <!-- 02 Why -->
