@@ -58,31 +58,40 @@ def hero_svg():
 
 
 def lms_step_svg(n):
-    common_defs = ('<defs><linearGradient id="lm-p{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a313b"/>'
-                   '<stop offset="1" stop-color="#15191f"/></linearGradient></defs>').format(n=n)
-    platform = '<rect x="70" y="{y}" width="90" height="10" fill="#a7b7c9"/><rect x="108" y="{ys}" width="14" height="{h}" fill="#a7b7c9" opacity=".6"/>'
-    membrane = '<path d="M10 104 H190" stroke="#a7b7c9" stroke-width="2"/><circle cx="14" cy="104" r="5" fill="none" stroke="#a7b7c9"/><circle cx="186" cy="104" r="5" fill="none" stroke="#a7b7c9"/>'
-    parts = [common_defs]
-    if n == 1:  # material delivery
-        parts += [platform.format(y=40, ys=8, h=32), membrane,
-                  '<rect x="18" y="38" width="30" height="34" rx="3" fill="none" stroke="#a7b7c9"/>',
-                  '<path d="M33 72 V86" stroke="#e8070f" stroke-width="2" class="flow-arrow" stroke-dasharray="4 4"/>',
-                  '<path d="M18 103 C22 90 44 88 48 103Z" fill="url(#lm-p1)" stroke="#ff4d55" stroke-width=".8"/>']
-    elif n == 2:  # membrane transport
-        parts += [platform.format(y=40, ys=8, h=32), membrane,
-                  '<path d="M80 103 C84 92 136 92 140 103Z" fill="url(#lm-p2)" stroke="#ff4d55" stroke-width=".8"/>',
-                  '<path d="M24 122 H160" stroke="#e8070f" stroke-width="2" class="flow-arrow" stroke-dasharray="6 6"/>',
-                  '<path d="M156 116 L166 122 L156 128" fill="none" stroke="#e8070f" stroke-width="2"/>']
-    elif n == 3:  # selective exposure
-        parts += [platform.format(y=86, ys=8, h=78), membrane,
-                  '<rect x="78" y="96" width="74" height="8" fill="#3a434f" stroke="#ff4d55" stroke-width=".8"/>',
-                  '<path d="M115 140 L90 106 M115 140 L115 106 M115 140 L140 106" stroke="#e8070f" stroke-width="1.6" opacity=".9"/>',
-                  '<rect x="100" y="138" width="30" height="8" fill="#e8070f"/>']
-    else:  # layer separation
-        parts += [platform.format(y=50, ys=8, h=42), membrane,
-                  '<rect x="78" y="60" width="74" height="8" fill="#3a434f" stroke="#ff4d55" stroke-width=".8"/>',
-                  '<path d="M60 92 C80 102 150 102 170 92" fill="none" stroke="#a7b7c9" stroke-dasharray="3 3"/>',
-                  '<path d="M175 74 V40" stroke="#e8070f" stroke-width="2"/><path d="M169 48 L175 38 L181 48" fill="none" stroke="#e8070f" stroke-width="2"/>']
+    """LMS principle, side view: resin is applied to a transparent film, the film carries it over the part,
+    a laser above the film cures the layer through the film, then the film peels off. Part grows upward on the platform."""
+    FY = 58                       # film level
+    film = f'<circle cx="16" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/><circle cx="184" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/>'
+    straight = f'<path d="M16 {FY-6} H184" stroke="#a7b7c9" stroke-width="2"/>'
+    platform = ('<rect x="72" y="118" width="86" height="8" fill="#a7b7c9"/>'
+                '<rect x="108" y="126" width="14" height="24" fill="#a7b7c9" opacity=".55"/>')
+    def part(top):  # cured stack from top..118
+        layers = "".join(f'<path d="M86 {y} H144" stroke="#0b0d10" stroke-width=".6" opacity=".6"/>' for y in range(top + 6, 118, 6))
+        return f'<rect x="86" y="{top}" width="58" height="{118 - top}" fill="#3a434f"/>' + layers
+    resin = lambda x, w: f'<rect x="{x}" y="{FY-5}" width="{w}" height="5" rx="1" fill="#6b2a2e" stroke="#ff4d55" stroke-width=".7"/>'
+    laser = '<rect x="92" y="10" width="46" height="12" rx="2" fill="none" stroke="#a7b7c9"/>'
+    parts = [film, platform]
+    if n == 1:      # resin applied onto the film
+        parts += [straight, part(FY),
+                  f'<rect x="22" y="{FY+26}" width="36" height="24" rx="3" fill="none" stroke="#a7b7c9"/>',
+                  f'<path d="M40 {FY+26} V{FY+4}" stroke="#e8070f" stroke-width="2" stroke-dasharray="4 4" class="flow-arrow"/>',
+                  resin(22, 36)]
+    elif n == 2:    # film transports the resin layer over the part
+        parts += [straight, part(FY), resin(84, 62),
+                  f'<path d="M30 {FY-22} H150" stroke="#e8070f" stroke-width="2" stroke-dasharray="6 6" class="flow-arrow"/>',
+                  f'<path d="M146 {FY-28} L156 {FY-22} L146 {FY-16}" fill="none" stroke="#e8070f" stroke-width="2"/>']
+    elif n == 3:    # laser above the film cures through the film
+        parts += [straight, part(FY), laser,
+                  f'<rect x="86" y="{FY-5}" width="58" height="5" fill="#e8070f" opacity=".85"/>',
+                  f'<path d="M115 22 L94 {FY-7} M115 22 L115 {FY-7} M115 22 L136 {FY-7}" stroke="#e8070f" stroke-width="1.6"/>',
+                  '<circle cx="115" cy="22" r="2.5" fill="#e8070f"/>']
+    else:           # film peels away from the cured layer
+        parts += [part(FY - 6),
+                  f'<path d="M86 {FY-6} H144" stroke="#e8070f" stroke-width="1.4"/>',
+                  f'<path d="M16 {FY-6} H82 Q 112 {FY-8} 150 {FY-30} L184 {FY-30}" fill="none" stroke="#a7b7c9" stroke-width="2"/>',
+                  f'<circle cx="184" cy="{FY-24}" r="6" fill="none" stroke="#a7b7c9"/>',
+                  f'<path d="M124 {FY-28} L138 {FY-40}" stroke="#e8070f" stroke-width="2"/><path d="M129 {FY-41} L139 {FY-41} L138 {FY-31}" fill="none" stroke="#e8070f" stroke-width="2"/>']
+        parts[0] = f'<circle cx="16" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/>'
     return '<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">' + "".join(parts) + "</svg>"
 
 
@@ -240,10 +249,10 @@ def page(lang, kind):
                    f'<a href="{path[other]}" hreflang="{other}" lang="{other}">{other.upper()}</a>')
 
     steps = [
-        (T("Dostarczenie materiału", "Material delivery"), T("Porcja żywicy trafia na cienką membranę.", "A portion of resin is placed on a thin membrane.")),
-        (T("Transport membraną", "Membrane transport"), T("Membrana przesuwa warstwę materiału do strefy naświetlania.", "The membrane carries the material layer into the exposure zone.")),
-        (T("Selektywne naświetlenie", "Selective exposure"), T("Światło UV utwardza wybrany obszar warstwy.", "UV light cures the selected area of the layer.")),
-        (T("Oddzielenie warstwy", "Layer separation"), T("Platforma unosi się i oddziela utwardzoną warstwę od membrany.", "The platform lifts and separates the cured layer from the membrane.")),
+        (T("Nałożenie żywicy", "Resin coating"), T("Cienka warstwa żywicy jest nakładana na przezroczystą folię.", "A thin layer of resin is applied to a transparent film.")),
+        (T("Transport folią", "Film transport"), T("Folia przenosi warstwę żywicy nad wydruk, do strefy naświetlania.", "The film carries the resin layer over the part, into the exposure zone.")),
+        (T("Naświetlanie od góry", "Exposure from above"), T("Laser nad folią naświetla przez nią wybrany obszar i utwardza warstwę.", "A laser above the film cures the selected area through the film.")),
+        (T("Oderwanie folii", "Film peel-off"), T("Folia odrywa się od utwardzonej warstwy, która zostaje na wydruku. Cykl się powtarza.", "The film peels off the cured layer, which stays on the part. The cycle repeats.")),
     ]
     steps_html = "".join(
         f'<li><figure>{lms_step_svg(i+1)}<figcaption><h3>{e(L(h))}</h3><p>{e(L(p))}</p></figcaption></figure></li>'
@@ -253,7 +262,7 @@ def page(lang, kind):
         ("SLA", T("Punktowy laser selektywnie naświetla żywicę w kadzi.", "A point laser selectively cures resin in a vat."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
         ("MSLA / LCD", T("Cała warstwa naświetlana przez maskę LCD.", "The whole layer is exposed through an LCD mask."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
         ("DLP", T("Warstwa naświetlana obrazem z projektora.", "The layer is exposed by a projected image."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
-        ("LMS", T("Membrana aktywnie podaje materiał, potem fotopolimeryzacja.", "A membrane actively delivers material, followed by photopolymerisation."), T("materiał podawany mechanicznie", "material delivered mechanically")),
+        ("LMS", T("Folia nakłada warstwę żywicy na wydruk, laser naświetla ją od góry przez folię.", "A film places a resin layer on the part; a laser cures it from above through the film."), T("warstwa nakładana folią", "layer applied by the film")),
         ("FDM / FFF", T("Stopiony termoplast wyciskany przez dyszę.", "Molten thermoplastic extruded through a nozzle."), T("inna klasa materiałów (termoplasty)", "a different material class (thermoplastics)")),
     ]
     HL = ' class="hl"'
@@ -339,7 +348,7 @@ def page(lang, kind):
 <section id="{A('technologia')}" aria-labelledby="lms-h"><div class="wrap">
  <p class="kicker"><b>03</b>{L(T('Technologia','Technology'))}</p>
  <h2 id="lms-h">{L(T('Czym jest LMS?','What is LMS?'))}</h2>
- <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której ruchoma membrana dostarcza żywicę do strefy naświetlania. Naświetlony obszar utwardza się, a platforma oddziela warstwę od membrany. Cykl powtarza się do zakończenia wydruku.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which a moving membrane delivers resin to the exposure zone. The exposed area cures, and the platform separates the layer from the membrane. The cycle repeats until the print is complete.'))}</p>
+ <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której żywica jest nakładana cienką warstwą na przezroczystą folię (membranę). Folia przenosi ją nad wydruk, laser naświetla warstwę od góry przez folię, a potem folia odrywa się od utwardzonej warstwy. Cykl powtarza się do zakończenia wydruku. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which resin is applied as a thin layer onto a transparent film (membrane). The film carries it over the part, a laser cures the layer from above through the film, and then the film peels off the cured layer. The cycle repeats until the print is complete. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
  <div class="diagram"><ol class="steps-4">{steps_html}</ol></div>
  <p class="note">{L(T('Schemat poglądowy zasady działania, nie rysunek techniczny konkretnego urządzenia.','Illustrative diagram of the principle, not a technical drawing of a specific machine.'))}</p>
 
@@ -431,7 +440,7 @@ def page(lang, kind):
  </form>
 </div></section>"""
     sources_html = "" if kind != "materials" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
-  <li id="{L(T('zr-1','src-1'))}">{L(T('Opis LMS i deklarowany limit lepkości materiału – strony producenta platformy LMS','LMS description and declared material viscosity limit – LMS platform manufacturer'))}: <a href="{SOURCE_LMS_FAQ}">{SOURCE_LMS_FAQ}</a>, <a href="{SOURCE_LMS_VISC}">{SOURCE_LMS_VISC}</a> ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
+  <li id="{L(T('zr-1','src-1'))}">{L(T('Deklarowany limit lepkości materiału – dane producenta jednej z platform LMS','Declared material viscosity limit – data published by the maker of one LMS platform'))} ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
   <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
  </ol></div>"""
     disc_html = f""" <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>""" if kind != "project" else ""
