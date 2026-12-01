@@ -442,3 +442,8 @@ input[type=email], input[type=text], select, textarea { border-color: #6b7684; m
   .hero-photo-bg { object-position: 60% 0%; }
   .hero-photo::after { background: linear-gradient(0deg, rgba(11,13,16,.97) 0%, rgba(11,13,16,.88) 50%, rgba(11,13,16,.2) 85%); }
 }
+
+/* ===== 1 Dec 2026, 22:30 – owner: whole site dark (light sections removed) ===== */
+.tone { background: #11151a; }
+.tone .card, .tone .applist li, .tone .process li, .tone .table-wrap, .tone .access-col, .tone .programmes, .tone .chip { background: #181d24; }
+.tone .chip[aria-pressed="true"] { background: var(--fg); }

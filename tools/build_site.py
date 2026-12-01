@@ -190,7 +190,7 @@ def project_main(lang, L):
  <p class="badge">{L(T('Projekt w przygotowaniu','Project in preparation'))}</p>
  <p class="note" style="margin-top:1.5rem">{L(T('Dokumentację techniczną udostępnimy publicznie, gdy będzie gotowa do publikacji.','Technical documentation will be published once it is ready.'))}</p>
 </div></section>
-<section class="light" aria-labelledby="hist-h"><div class="wrap">
+<section class="tone" aria-labelledby="hist-h"><div class="wrap">
  <p class="kicker"><b>2013–2015</b>{L(T('Historia','History'))}</p>
  <h2 id="hist-h">{L(T('Od HeliMac do HELIMAC','From HeliMac to HELIMAC'))}</h2>
  <p class="lead">{L(T('Nazwa łączy słowa <b>heli</b>kopter i <b>Mac</b>iąg. W latach 2013–2015 Tomasz Maciąg rozwijał HeliMac – koncepcję jednoosobowego elektrycznego pojazdu pionowego startu. Zbudował zespół, prowadził próby układów napędowych i współpracował m.in. z Wojskowymi Zakładami Lotniczymi Nr 2 w Bydgoszczy oraz Instytutem KOMEL. Projekt, finansowany głównie z prywatnych środków, nie doczekał się wtedy inwestora.','The name combines <b>heli</b>copter and <b>Mac</b>iąg. In 2013–2015 Tomasz Maciąg developed HeliMac – a concept for a single-person electric vertical take-off vehicle. He built a team, ran powertrain tests and worked with, among others, Military Aviation Works No. 2 in Bydgoszcz and the KOMEL Institute. Funded mostly from private savings, the project did not find an investor at the time.'))}</p>
@@ -430,7 +430,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- Breakthrough -->
-<section class="light" id="{A('przelom')}" aria-labelledby="br-h"><div class="wrap">
+<section class="tone" id="{A('przelom')}" aria-labelledby="br-h"><div class="wrap">
  <p class="kicker">{L(T('Dlaczego LMS jest przełomem?','Why is LMS a breakthrough?'))}</p>
  <h2 id="br-h">{L(T('Technologia klasy przemysłowej w zasięgu znacznie większej liczby użytkowników.','Industrial-class technology within reach of far more users.'))}</h2>
  <div class="two-col">
@@ -476,7 +476,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- Materials -->
-<section class="light" id="{A('materialy')}" aria-labelledby="mat-h"><div class="wrap">
+<section class="tone" id="{A('materialy')}" aria-labelledby="mat-h"><div class="wrap">
  <p class="kicker">{L(T('Materiały','Materials'))}</p>
  <h2 id="mat-h">{L(T('Projektujemy właściwości, nie tylko kolory.','We design properties, not just colours.'))}</h2>
  <p class="lead">{L(T('Rozwijamy czternaście rodzin materiałów o różnych celach: sztywność, udarność, elastyczność, odporność na ścieranie, stabilność wymiarowa, odprowadzanie ciepła, właściwości elektryczne i niska masa. Każda karta ma status <strong>„W rozwoju”</strong> – bez opublikowanej specyfikacji. Po walidacji udostępnimy warunki testów oraz karty TDS, SDS i profile druku tam, gdzie będzie to możliwe.','We are investigating fourteen material families with different goals: stiffness, impact resistance, flexibility, wear resistance, dimensional stability, heat transfer, electrical properties and low weight. Every card is <strong>“In development”</strong> – with no released specification. After validation we will publish test conditions and, where possible, TDS, SDS and print profiles.'))}</p>
@@ -500,7 +500,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- Roadmap -->
-<section class="light" id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
+<section class="tone" id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
  <p class="kicker">{L(T('Roadmapa','Roadmap'))}</p>
  <h2 id="rm-h">{L(T('Etapy rozwoju','Development stages'))}</h2>
  <p class="lead">{L(T('Kolejność prac, nie gwarantowane daty. Harmonogram zależy od dostępności urządzeń, surowców i wyników.','The order of work, not guaranteed dates. Timing depends on hardware availability, raw materials and results.'))}</p>
@@ -508,7 +508,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- FAQ -->
-<section class="light light-2" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<section class="tone" id="faq" aria-labelledby="faq-h"><div class="wrap">
  <p class="kicker">FAQ</p>
  <h2 id="faq-h">{L(T('Najczęstsze pytania','Frequently asked questions'))}</h2>
  <div class="faq">{faq_html}</div>
