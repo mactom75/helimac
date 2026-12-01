@@ -183,7 +183,7 @@ def project_main(lang, L):
            ("od-dolu-noc", T("Widok od dołu, nocą.", "View from below, at night.")),
            ("z-boku", T("Widok z boku: siedzisko jak w gokarcie.", "Side view: a go-kart style seat."))]
     gal_html = "".join(f'<figure><img src="{IMG}{f}-700.webp" srcset="{IMG}{f}-700.webp 700w, {IMG}{f}.webp 1400w" sizes="(min-width: 860px) 600px, 100vw" loading="lazy" alt="{e(L(c))}"><figcaption>{e(L(c))}</figcaption></figure>' for f, c in gal)
-    return f"""<section class="hero"><div class="wrap">
+    return f"""<section class="hero hero-photo"><img class="hero-photo-bg" src="{IMG}od-dolu-noc.webp" srcset="{IMG}od-dolu-noc-700.webp 700w, {IMG}od-dolu-noc.webp 1400w" sizes="100vw" width="1400" height="1050" alt=""><div class="wrap">
  <p class="kicker">{L(T('Projekt open source','Open-source project'))}</p>
  <h1>{L(T('HELIMAC – jednoosobowy pojazd latający','HELIMAC – a single-seat flying vehicle'))}</h1>
  <p class="lead">{L(T('Przewidywany otwarty projekt (open source) jednoosobowego pojazdu latającego typu śmigłowiec. To kontynuacja koncepcji HeliMac, nad którą Tomasz Maciąg pracował w latach 2013–2015 – tym razem jako jednoosobowy pojazd typu śmigłowiec.','A planned open-source project of a single-seat helicopter-type flying vehicle. It continues the HeliMac concept Tomasz Maciąg worked on in 2013–2015 – this time as a single-seat helicopter-type vehicle.'))}</p>
@@ -221,8 +221,8 @@ def page(lang, kind):
                "Explore membrane-based 3D printing, functional photopolymers and composite materials in development by HELIMAC MATERIALS."))
     if kind == "home":
         title = L(T("HELIMAC | Projekt pojazdu i Materials – druk 3D", "HELIMAC | Vehicle project and Materials – 3D printing"))
-        desc = L(T("HELIMAC z Bydgoszczy: otwarty projekt jednoosobowego pojazdu latającego oraz HELIMAC MATERIALS: badania nad wysokolepkimi fotopolimerami utwardzanymi UV i kompozytami do druku 3D, technologia LMS.",
-                   "HELIMAC from Bydgoszcz, Poland: an open-source single-seat flying vehicle project and HELIMAC MATERIALS: research on high-viscosity UV-curable photopolymers and composites for 3D printing, LMS technology."))
+        desc = L(T("HELIMAC z Bydgoszczy: otwarty projekt jednoosobowego pojazdu latającego oraz HELIMAC MATERIALS – wysokolepkie fotopolimery i kompozyty do druku 3D LMS.",
+                   "HELIMAC, Bydgoszcz: an open-source single-seat flying vehicle project and HELIMAC MATERIALS – high-viscosity photopolymers and composites for LMS 3D printing."))
     if kind == "project":
         title = L(T("HELIMAC – projekt | Jednoosobowy pojazd latający, open source", "HELIMAC – project | Single-seat flying vehicle, open source"))
         desc = L(T("Przewidywany otwarty projekt jednoosobowego pojazdu typu śmigłowiec – kontynuacja koncepcji HeliMac z lat 2013–2015.",
@@ -328,7 +328,7 @@ def page(lang, kind):
     else:
         docs_html = "".join(f'<li><span class="soon">{e(L(a))}<small>{e(L(b))}</small></span></li>' for p, a, b in docs)
     gh_btn = f'<p style="margin-top:1.5rem"><a class="btn" href="{GITHUB}">{L(T("Repozytorium na GitHubie","Repository on GitHub"))}</a></p>' if GITHUB_LIVE else f'<p class="note" style="margin-top:1.5rem">{L(T("Repozytorium dokumentacji zostanie udostępnione wkrótce.","The documentation repository will be published soon."))}</p>'
-    gh_cta = f'<a class="btn" href="{GITHUB}">{L(T("Zobacz dokumentację GitHub","See GitHub documentation"))}</a>' if GITHUB_LIVE else f'<a class="btn" href="#{A("dokumentacja")}">{L(T("Zobacz dokumentację","See documentation"))}</a>'
+    gh_cta = f'<a class="btn" href="{GITHUB}">{L(T("Zobacz dokumentację GitHub","See GitHub documentation"))}</a>' if GITHUB_LIVE else f'<a class="btn" href="#faq">{L(T("Najczęstsze pytania","FAQ"))}</a>'
     gh_foot = f'<a href="{GITHUB}">GitHub</a> · ' if GITHUB_LIVE else ""
     same_as = [GITHUB] if GITHUB_LIVE else []
 
@@ -397,6 +397,16 @@ def page(lang, kind):
     faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": L(q), "acceptedAnswer": {"@type": "Answer", "text": L(a)}} for q, a in faq]}, ensure_ascii=False)
 
+    docs_section = f"""<!-- Docs -->
+<section id="{A('dokumentacja')}" aria-labelledby="doc-h"><div class="wrap">
+ <p class="kicker">GitHub</p>
+ <h2 id="doc-h">{L(T('Otwarta dokumentacja badań','Open research documentation'))}</h2>
+ <p class="lead">{L(T('Opis technologii, metod i statusu prac publikujemy na GitHubie. Receptury i dane wewnętrzne nie są publikowane.','We document technology, methods and project status publicly on GitHub. Formulations and internal data are not published.'))}</p>
+ <ul class="doclinks">{docs_html}</ul>
+ {gh_btn}
+</div></section>
+
+""" if GITHUB_LIVE else ""
     materials_html = f"""<nav class="subnav" aria-label="{L(T('Sekcje HELIMAC MATERIALS','HELIMAC MATERIALS sections'))}"><div class="wrap"><ul>{subnav}</ul></div></nav>
 <script type="application/ld+json">{faq_ld}</script>
 <!-- Hero -->
@@ -504,15 +514,7 @@ def page(lang, kind):
  <div class="faq">{faq_html}</div>
 </div></section>
 
-<!-- Docs -->
-<section id="{A('dokumentacja')}" aria-labelledby="doc-h"><div class="wrap">
- <p class="kicker">GitHub</p>
- <h2 id="doc-h">{L(T('Otwarta dokumentacja badań','Open research documentation'))}</h2>
- <p class="lead">{L(T('Opis technologii, metod i statusu prac publikujemy na GitHubie. Receptury i dane wewnętrzne nie są publikowane.','We document technology, methods and project status publicly on GitHub. Formulations and internal data are not published.'))}</p>
- <ul class="doclinks">{docs_html}</ul>
- {gh_btn}
-</div></section>
-
+{docs_section}
 <!-- Contact -->
 <section id="{A('kontakt')}" aria-labelledby="ct-h"><div class="wrap contact-grid">
  <div>
@@ -562,7 +564,7 @@ def page(lang, kind):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/img/og-helimac-materials.png">
+<meta property="og:image" content="{SITE}/assets/img/og-{kind}-{lang}.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'pl_PL' if lang=='pl' else 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
