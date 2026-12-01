@@ -263,6 +263,27 @@ def page(lang, kind):
         ("LMS", T("Folia nakłada warstwę żywicy na wydruk, laser naświetla ją od góry przez folię.", "A film places a resin layer on the part; a laser cures it from above through the film."), T("warstwa nakładana folią", "layer applied by the film")),
         ("FDM / FFF", T("Stopiony termoplast wyciskany przez dyszę.", "Molten thermoplastic extruded through a nozzle."), T("inna klasa materiałów (termoplasty)", "a different material class (thermoplastics)")),
     ]
+    ind = [
+        (T("LMS – folia z laserem od góry", "LMS – film with laser from above"),
+         T("Żywica jest nakładana cienką warstwą na przezroczystą folię, folia przenosi ją nad wydruk, a laser utwardza warstwę od góry przez folię.", "Resin is applied as a thin layer onto a transparent film, the film carries it over the part and a laser cures it from above through the film."),
+         T("Warstwę nakłada mechanizm, więc żywica nie musi sama spływać. Producent jednej z platform deklaruje materiały do 300 Pa·s.", "A mechanism places the layer, so the resin never has to flow by itself. One platform maker declares materials up to 300 Pa·s.")),
+        (T("Laminowanie na folii transferowej (VLM)", "Transfer-film lamination (VLM)"),
+         T("Wałek pobiera żywicę ze zbiornika i laminuje cienką warstwę na spodzie przezroczystej folii. Folia przenosi ją do pola roboczego, gdzie światło UV przez ekran LCD utwardza warstwę; platforma odsuwa się i odrywa ją od folii, a niewykorzystana żywica wraca do zbiornika.", "A roller picks resin up from a reservoir and laminates a thin layer onto the underside of a transparent film. The film carries it to the build area, where UV light through an LCD screen cures the layer; the platform retracts, peeling it from the film, and unused resin returns to the reservoir."),
+         T("Producent deklaruje żywice do ok. 50 razy bardziej lepkie niż standardowe.", "The maker declares resins up to about 50 times more viscous than standard ones.")),
+        (T("Litografia na gorąco (Hot Lithography)", "Hot Lithography"),
+         T("Żywica jest podgrzewana, a każdą warstwę rozprowadza ostrze (rakla) zamiast swobodnego spływu.", "The resin is heated and each layer is spread by a blade instead of flowing freely."),
+         T("Temperatura obniża lepkość do zakresu, który proces potrafi przetworzyć – w temperaturze pokojowej materiał może być bardzo gęsty.", "Heat lowers viscosity into the range the process can handle – at room temperature the material can be very thick.")),
+        (T("Stereolitografia zawiesin ceramicznych (np. LCM)", "Ceramic slurry stereolithography (e.g. LCM)"),
+         T("Zawiesina proszku ceramicznego w fotopolimerze jest rozprowadzana zgarniaczem, a obraz warstwy naświetlany przez przezroczyste dno. Wydruk jest potem odtłuszczany termicznie i spiekany.", "A slurry of ceramic powder in photopolymer is spread by a wiper and each layer is exposed through a transparent floor. The part is then debound and sintered."),
+         T("Zawiesiny zawierają zwykle 45–60% obj. proszku i są bardzo gęste; wymagają specjalistycznych urządzeń.", "Slurries typically contain 45–60 vol% powder and are very thick; they need specialised machines.")),
+    ]
+    ind_cards = "".join(f'<article class="card ind"><h4>{e(L(h))}</h4><p>{e(L(a))}</p><p class="ind-v"><strong>{L(T("Lepkość","Viscosity"))}:</strong> {e(L(b))}</p></article>' for h, a, b in ind)
+    industrial_html = f"""<div class="industrial">
+  <h3>{L(T('Przemysłowe technologie dla żywic wysokolepkich','Industrial technologies for high-viscosity resins'))}</h3>
+  <p class="lead">{L(T('LMS nie jest jedyną taką metodą. W zwykłych domowych drukarkach żywicznych (MSLA/LCD) żywica musi sama spłynąć w kadzi pod platformę, więc musi być rzadka. Profesjonalne, przemysłowe systemy rozwiązują to inaczej: nakładają warstwę mechanicznie – folią, wałkiem lub ostrzem – albo podgrzewają materiał. Dzięki temu mogą pracować z gęstymi żywicami, kompozytami i pastami.','LMS is not the only such method. In ordinary desktop resin printers (MSLA/LCD) the resin has to flow under the platform in a vat by itself, so it must be thin. Professional industrial systems solve this differently: they apply each layer mechanically – with a film, roller or blade – or heat the material. This lets them process thick resins, composites and pastes.'))}</p>
+  <div class="grid ind-grid">{ind_cards}</div>
+  <p class="note">{L(T('Opisy na podstawie publicznych informacji producentów i literatury naukowej; wartości lepkości to deklaracje producentów, nie parametry HELIMAC MATERIALS. Celem HELIMAC MATERIALS jest opracowanie materiałów dla tej klasy procesów.','Descriptions based on public manufacturer information and scientific literature; viscosity values are manufacturer declarations, not HELIMAC MATERIALS specifications. HELIMAC MATERIALS aims to develop materials for this class of processes.'))}</p>
+ </div>"""
     HL = ' class="hl"'
     rows = "".join(f'<tr{HL if n=="LMS" else ""}><th scope="row">{n}</th><td>{e(L(a))}</td><td>{e(L(b))}</td></tr>' for n, a, b in tech_rows)
 
@@ -358,7 +379,8 @@ def page(lang, kind):
   <caption class="visually-hidden">{L(T('Porównanie technologii druku 3D','Comparison of 3D printing technologies'))}</caption>
   <thead><tr><th scope="col">{L(T('Metoda','Method'))}</th><th scope="col">{L(T('Zasada','Principle'))}</th><th scope="col">{L(T('Podawanie materiału','Material supply'))}</th></tr></thead>
   <tbody>{rows}</tbody></table></div>
- <p class="note">{L(T('Tabela objaśnia zasady, a nie ranking: każda metoda ma swoje zalety. Istnieją też inne technologie przetwarzania żywic wysokolepkich, np. VLM<sup><a href="#zr-2">[2]</a></sup>. HELIMAC MATERIALS nie jest twórcą technologii LMS i nie ma partnerstwa z żadnym producentem urządzeń.','This table explains principles, not a ranking: each method has its strengths. Other technologies for high-viscosity resins also exist, e.g. VLM<sup><a href="#src-2">[2]</a></sup>. HELIMAC MATERIALS did not invent LMS and has no partnership with any machine manufacturer.'))}</p>
+ <p class="note">{L(T('Tabela objaśnia zasady, a nie ranking: każda metoda ma swoje zalety. HELIMAC MATERIALS nie jest twórcą technologii LMS i nie ma partnerstwa z żadnym producentem urządzeń.','This table explains principles, not a ranking: each method has its strengths. HELIMAC MATERIALS did not invent LMS and has no partnership with any machine manufacturer.'))}</p>
+ {industrial_html}
 </div></section>
 
 <!-- 04 Materials -->

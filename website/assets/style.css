@@ -280,3 +280,13 @@ th { font-family: inherit; font-size: .8rem; letter-spacing: 0; font-weight: 600
 }
 @media (prefers-reduced-motion: reduce) { .panel-bg { transition: none; } .panel:hover .panel-bg { transform: none; } }
 .panel-project .panel-bg { object-position: 0% 0%; }
+
+/* Industrial high-viscosity technologies */
+.industrial { margin-top: clamp(3rem, 6vw, 5rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--surface-2); }
+.industrial h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; max-width: 24ch; }
+.ind-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 1.5rem; }
+.ind { border-top: 3px solid var(--border); }
+.ind:first-child { border-top-color: var(--accent); }
+.ind h4 { margin: 0 0 .6rem; font-size: 1.05rem; font-stretch: 110%; }
+.ind p { font-size: .95rem; }
+.ind .ind-v { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--surface-2); color: var(--fg); font-size: .9rem; }
