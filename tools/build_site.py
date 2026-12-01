@@ -126,58 +126,92 @@ def anchor(key, lang):
     raise KeyError(key)
 
 
-# Second tab "HELIMAC projekt" (vehicle). Hidden until the owner decides to show it.
-SHOW_PROJECT = False
+# Tab "HELIMAC projekt" (vehicle) – shown since 1 Dec 2026 (owner).
+SHOW_PROJECT = True
 PROJECT_URL = {"pl": "/projekt/", "en": "/en/project/"}
+IMG = "/assets/img/heli2015/"
 
 
 def home_main(lang, L):
     mat = "/materials/" if lang == "pl" else "/en/materials/"
-    a_t = "technologia" if lang == "pl" else "technology"
-    a_m = "materialy" if lang == "pl" else "materials"
-    a_c = "kontakt" if lang == "pl" else "contact"
-    project_card = ""
+    prj = PROJECT_URL[lang]
+    enter = L(T('Wejdź', 'Enter'))
+    panels = []
     if SHOW_PROJECT:
-        project_card = f"""<a class="door" href="{PROJECT_URL[lang]}"><div class="door-txt"><p class="kicker">HELIMAC</p>
-<h2>{L(T('HELIMAC projekt','HELIMAC project'))}</h2><p>{L(T('Projekt pojazdu HELIMAC.','The HELIMAC vehicle project.'))}</p><span class="btn">{L(T('Wejdź','Enter'))} →</span></div></a>"""
-    return f"""<section class="home-hero"><div class="wrap">
- <p class="kicker">HELIMAC · BYDGOSZCZ</p>
- <h1>{L(T('Wybierz dział','Choose a section'))}</h1>
-</div></section>
-<section class="doors" aria-label="{L(T('Działy HELIMAC','HELIMAC sections'))}"><div class="wrap doors-grid{' two' if SHOW_PROJECT else ''}">
- <a class="door door-main" href="{mat}">
-  <div class="door-txt">
-   <p class="kicker">HELIMAC MATERIALS</p>
-   <h2>Materials · {L(T('druk 3D','3D printing'))}</h2>
-   <p>{L(T('Zaawansowane fotopolimery utwardzane światłem UV i kompozyty do druku 3D. Badamy wysokolepkie materiały dla technologii LMS i nowej generacji fotopolimeryzacji.','Advanced UV-curable photopolymers and composites for 3D printing. We research high-viscosity materials for LMS and next-generation photopolymerisation.'))}</p>
-   <span class="btn btn-primary">{L(T('Wejdź','Enter'))} →</span>
-   <p class="badge">RESEARCH &amp; DEVELOPMENT · {L(T('PROJEKT W ROZWOJU','PROJECT IN DEVELOPMENT'))}</p>
+        panels.append(f"""<a class="panel panel-project" href="{prj}">
+  <img class="panel-bg" src="{IMG}od-dolu-noc.webp" srcset="{IMG}od-dolu-noc-700.webp 700w, {IMG}od-dolu-noc.webp 1400w" sizes="(min-width: 860px) 50vw, 100vw" width="1400" height="1050" alt="">
+  <div class="panel-txt">
+   <p class="panel-tag">{L(T('Projekt open source','Open-source project'))}</p>
+   <h2>HELIMAC<span>{L(T('projekt','project'))}</span></h2>
+   <p>{L(T('Przewidywany otwarty projekt jednoosobowego pojazdu latającego typu śmigłowiec. Kontynuacja koncepcji HeliMac z lat 2013–2015.','A planned open-source single-seat helicopter-type flying vehicle. A continuation of the HeliMac concept from 2013–2015.'))}</p>
+   <span class="btn btn-ghost">{enter}</span>
   </div>
-  <figure class="hero-figure">{hero_svg().format(title=e(L(T('Gęsty fotopolimer na membranie – wizualizacja koncepcyjna','Dense photopolymer on a membrane – conceptual visualisation'))))}</figure>
- </a>
- {project_card}
-</div>
-<div class="wrap"><ul class="doclinks quick">
- <li><a href="{mat}#{a_t}">{L(T('Technologia LMS','LMS technology'))}<small>{L(T('Jak działa druk z wysokolepkich żywic','How printing with high-viscosity resins works'))}</small></a></li>
- <li><a href="{mat}#{a_m}">{L(T('Rodziny materiałów','Material families'))}<small>{L(T('Kierunki badawcze','Research directions'))}</small></a></li>
- <li><a href="{mat}#{a_c}">{L(T('Kontakt','Contact'))}<small>{L(T('Współpraca i lista zainteresowanych','Collaboration and interest list'))}</small></a></li>
-</ul></div></section>"""
+  <span class="panel-credit">{L(T('Wizualizacja koncepcji HeliMac, 2013–2015','HeliMac concept visualisation, 2013–2015'))}</span>
+ </a>""")
+    panels.append(f"""<a class="panel panel-materials" href="{mat}">
+  <div class="panel-bg panel-svg" aria-hidden="true">{hero_svg().format(title='')}</div>
+  <div class="panel-txt">
+   <p class="panel-tag">Advanced Photopolymers &amp; Composites</p>
+   <h2>Materials<span>{L(T('druk 3D','3D printing'))}</span></h2>
+   <p>{L(T('Wysokolepkie fotopolimery utwardzane światłem UV i kompozyty do druku 3D w technologii LMS.','High-viscosity UV-curable photopolymers and composites for 3D printing with LMS technology.'))}</p>
+   <span class="btn btn-primary">{enter}</span>
+  </div>
+  <span class="panel-credit">{L(T('Wizualizacja koncepcyjna','Conceptual visualisation'))}</span>
+ </a>""")
+    return f"""<h1 class="visually-hidden">HELIMAC</h1>
+<div class="split{' two' if len(panels) == 2 else ''}">{''.join(panels)}</div>"""
+
+
+def project_main(lang, L):
+    gal = [("ulica-noc", T("HeliMac na ulicy: koła pozwalały dojechać na miejsce startu.", "HeliMac on the street: wheels let it drive to the take-off site.")),
+           ("miasto", T("Lot nad miastem – trzy osłony z podwójnymi, przeciwbieżnymi śmigłami.", "Flight over a city – three ducts with twin counter-rotating propellers.")),
+           ("od-dolu-noc", T("Widok od dołu, nocą.", "View from below, at night.")),
+           ("z-boku", T("Widok z boku: siedzisko jak w gokarcie.", "Side view: a go-kart style seat."))]
+    gal_html = "".join(f'<figure><img src="{IMG}{f}-700.webp" srcset="{IMG}{f}-700.webp 700w, {IMG}{f}.webp 1400w" sizes="(min-width: 860px) 600px, 100vw" loading="lazy" alt="{e(L(c))}"><figcaption>{e(L(c))}</figcaption></figure>' for f, c in gal)
+    return f"""<section class="hero"><div class="wrap">
+ <p class="kicker">{L(T('Projekt open source','Open-source project'))}</p>
+ <h1>{L(T('HELIMAC – jednoosobowy pojazd latający','HELIMAC – a single-seat flying vehicle'))}</h1>
+ <p class="lead">{L(T('Przewidywany otwarty projekt (open source) jednoosobowego pojazdu latającego typu śmigłowiec. To kontynuacja koncepcji HeliMac, nad którą Tomasz Maciąg pracował w latach 2013–2015 – tym razem jako jednoosobowy pojazd typu śmigłowiec.','A planned open-source project of a single-seat helicopter-type flying vehicle. It continues the HeliMac concept Tomasz Maciąg worked on in 2013–2015 – this time as a single-seat helicopter-type vehicle.'))}</p>
+ <p class="badge">{L(T('Projekt w przygotowaniu','Project in preparation'))}</p>
+ <p class="note" style="margin-top:1.5rem">{L(T('Dokumentację techniczną udostępnimy publicznie, gdy będzie gotowa do publikacji.','Technical documentation will be published once it is ready.'))}</p>
+</div></section>
+<section aria-labelledby="hist-h"><div class="wrap">
+ <p class="kicker"><b>2013–2015</b>{L(T('Historia','History'))}</p>
+ <h2 id="hist-h">{L(T('Od HeliMac do HELIMAC','From HeliMac to HELIMAC'))}</h2>
+ <p class="lead">{L(T('Nazwa łączy słowa <b>heli</b>kopter i <b>Mac</b>iąg. W latach 2013–2015 Tomasz Maciąg rozwijał HeliMac – koncepcję jednoosobowego elektrycznego pojazdu pionowego startu. Zbudował zespół, prowadził próby układów napędowych i współpracował m.in. z Wojskowymi Zakładami Lotniczymi Nr 2 w Bydgoszczy oraz Instytutem KOMEL. Projekt, finansowany głównie z prywatnych środków, nie doczekał się wtedy inwestora.','The name combines <b>heli</b>copter and <b>Mac</b>iąg. In 2013–2015 Tomasz Maciąg developed HeliMac – a concept for a single-person electric vertical take-off vehicle. He built a team, ran powertrain tests and worked with, among others, Military Aviation Works No. 2 in Bydgoszcz and the KOMEL Institute. Funded mostly from private savings, the project did not find an investor at the time.'))}</p>
+ <ul class="applist">
+  <li><b>2014</b> · {L(T('Polskie Radio PiK','Polish Radio PiK'))} – <a href="https://www.radiopik.pl/77,12719,bydgoszczanin-pracuje-nad-ciekawym-wynalazkiem">„Bydgoszczanin pracuje nad ciekawym wynalazkiem”</a></li>
+  <li><b>2015</b> · TVP1 „Jak to działa?”, {L(T('odc. 88 „Historie pewnych wynalazków”, emisja 23 maja 2015','ep. 88 “Historie pewnych wynalazków”, aired 23 May 2015'))}</li>
+ </ul>
+ <h3 style="margin-top:3rem">{L(T('Pierwotna koncepcja HeliMac (2013–2015)','Original HeliMac concept (2013–2015)'))}</h3>
+ <p>{L(T('Pierwsze wizualizacje: trzy osłony z podwójnymi, przeciwbieżnymi śmigłami, siedzisko jak w gokarcie i koła do jazdy po ziemi. Nowy HELIMAC będzie jednoosobowym pojazdem typu śmigłowiec.','First visualisations: three ducts with twin counter-rotating propellers, a go-kart style seat and wheels for driving on the ground. The new HELIMAC will be a single-seat helicopter-type vehicle.'))}</p>
+ <div class="gallery">{gal_html}</div>
+</div></section>
+<section aria-labelledby="pc-h"><div class="wrap">
+ <h2 id="pc-h">{L(T('Chcesz śledzić projekt?','Want to follow the project?'))}</h2>
+ <p class="lead">{L(T('Napisz do nas – damy znać, gdy udostępnimy dokumentację.','Write to us – we will let you know when documentation is published.'))}</p>
+ <p class="cta-row"><a class="btn btn-primary" href="mailto:{EMAIL}?subject=HELIMAC%20{L(T('projekt','project'))}">{EMAIL}</a></p>
+</div></section>"""
 
 
 def page(lang, kind):
     L = lambda t: t[lang]
     A = lambda k: anchor(k, lang)
     other = "en" if lang == "pl" else "pl"
-    path = {"pl": "/materials/" if kind == "materials" else "/", "en": "/en/materials/" if kind == "materials" else "/en/"}
+    path = {"home": {"pl": "/", "en": "/en/"}, "materials": {"pl": "/materials/", "en": "/en/materials/"}, "project": PROJECT_URL}[kind]
     url = SITE + path[lang]
     title = L(T("HELIMAC MATERIALS | Zaawansowane fotopolimery i kompozyty do druku 3D",
                 "HELIMAC MATERIALS | Advanced photopolymers and composites for 3D printing"))
     desc = L(T("Polska inicjatywa badawczo-rozwojowa: wysokolepkie fotopolimery utwardzane światłem UV, kompozyty i technologia LMS. Projekt w fazie badań.",
                "Polish R&D initiative: high-viscosity UV-curable photopolymers, composites and LMS technology. Early-stage research."))
     if kind == "home":
-        title = L(T("HELIMAC | Materials – materiały do druku 3D", "HELIMAC | Materials – materials for 3D printing"))
-        desc = L(T("HELIMAC z Bydgoszczy. HELIMAC MATERIALS: badania nad wysokolepkimi fotopolimerami utwardzanymi UV i kompozytami do druku 3D, technologia LMS.",
-                   "HELIMAC from Bydgoszcz, Poland. HELIMAC MATERIALS: research on high-viscosity UV-curable photopolymers and composites for 3D printing, LMS technology."))
+        title = L(T("HELIMAC | Projekt pojazdu i Materials – druk 3D", "HELIMAC | Vehicle project and Materials – 3D printing"))
+        desc = L(T("HELIMAC z Bydgoszczy: otwarty projekt jednoosobowego pojazdu latającego oraz HELIMAC MATERIALS: badania nad wysokolepkimi fotopolimerami utwardzanymi UV i kompozytami do druku 3D, technologia LMS.",
+                   "HELIMAC from Bydgoszcz, Poland: an open-source single-seat flying vehicle project and HELIMAC MATERIALS: research on high-viscosity UV-curable photopolymers and composites for 3D printing, LMS technology."))
+    if kind == "project":
+        title = L(T("HELIMAC – projekt | Jednoosobowy pojazd latający, open source", "HELIMAC – project | Single-seat flying vehicle, open source"))
+        desc = L(T("Przewidywany otwarty projekt jednoosobowego pojazdu typu śmigłowiec – kontynuacja koncepcji HeliMac z lat 2013–2015.",
+                   "A planned open-source single-seat helicopter-type vehicle – a continuation of the HeliMac concept from 2013–2015."))
     st = DATA["statuses"]
 
     def mat_card(m):
@@ -191,12 +225,13 @@ def page(lang, kind):
     rest = "".join(mat_card(m) for m in DATA["families"] if not m.get("featured") and m["publication_approved"])
 
     HOME = "/" if lang == "pl" else "/en/"
-    brand_sub = ('<span>MATERIALS<small>' + L(T('druk 3D', '3D printing')) + '</small></span>') if kind == "materials" else ""
+    brand_sub = {"materials": '<span>MATERIALS<small>' + L(T('druk 3D', '3D printing')) + '</small></span>',
+                 "project": '<span>' + L(T('PROJEKT', 'PROJECT')) + '<small>open source</small></span>'}.get(kind, "")
     MAT = HOME + "materials/"
     gnav = [(HOME, T("Start", "Home"), kind == "home")]
     if SHOW_PROJECT:
-        gnav.append((PROJECT_URL[lang], T("HELIMAC projekt", "HELIMAC project"), False))
-    gnav.append((MAT, T("Materials · druk 3D", "Materials · 3D printing"), kind == "materials"))
+        gnav.append((PROJECT_URL[lang], T("HELIMAC – projekt", "HELIMAC – project"), kind == "project"))
+    gnav.append((MAT, T("Materials – druk 3D", "Materials – 3D printing"), kind == "materials"))
     gnav.append((MAT + "#" + A("kontakt"), T("Kontakt", "Contact"), False))
     CUR = ' aria-current="page"'
     nav_items = "".join(f'<li><a href="{h}"{CUR if cur else ""}>{e(L(lbl))}</a></li>' for h, lbl, cur in gnav)
@@ -244,7 +279,7 @@ def page(lang, kind):
             T("Dokumentacja, bezpieczeństwo chemiczne, konfekcjonowanie i ewentualne wprowadzenie do sprzedaży.", "Documentation, chemical safety, packaging and possible market introduction.")]
     NOW = ' class="now"'
     road_html = "".join(
-        f'<li{NOW if i==0 else ""}><span class="stage">{L(T("ETAP","STAGE"))} {i+1}{(" · " + L(T("TERAZ","NOW"))) if i==0 else ""}</span>{e(L(r))}</li>'
+        f'<li{NOW if i==0 else ""}><span class="stage">{L(T("Etap","Stage"))} {i+1}{(" – " + L(T("teraz","now"))) if i==0 else ""}</span>{e(L(r))}</li>'
         for i, r in enumerate(road))
 
     docs = [("docs/overview.md", T("Przegląd projektu", "Project overview"), T("Cel, zakres i status", "Goals, scope and status")),
@@ -257,7 +292,7 @@ def page(lang, kind):
         docs_html = "".join(f'<li><a href="{GITHUB}/blob/main/{p}">{e(L(a))}<small>{e(L(b))}</small></a></li>' for p, a, b in docs)
     else:
         docs_html = "".join(f'<li><span class="soon">{e(L(a))}<small>{e(L(b))}</small></span></li>' for p, a, b in docs)
-    gh_btn = f'<p style="margin-top:1.5rem"><a class="btn" href="{GITHUB}">{L(T("Repozytorium na GitHubie","Repository on GitHub"))} →</a></p>' if GITHUB_LIVE else f'<p class="note" style="margin-top:1.5rem">{L(T("Repozytorium dokumentacji zostanie udostępnione wkrótce.","The documentation repository will be published soon."))}</p>'
+    gh_btn = f'<p style="margin-top:1.5rem"><a class="btn" href="{GITHUB}">{L(T("Repozytorium na GitHubie","Repository on GitHub"))}</a></p>' if GITHUB_LIVE else f'<p class="note" style="margin-top:1.5rem">{L(T("Repozytorium dokumentacji zostanie udostępnione wkrótce.","The documentation repository will be published soon."))}</p>'
     gh_cta = f'<a class="btn" href="{GITHUB}">{L(T("Zobacz dokumentację GitHub","See GitHub documentation"))}</a>' if GITHUB_LIVE else f'<a class="btn" href="#{A("dokumentacja")}">{L(T("Zobacz dokumentację","See documentation"))}</a>'
     gh_foot = f'<a href="{GITHUB}">GitHub</a> · ' if GITHUB_LIVE else ""
     same_as = [GITHUB] if GITHUB_LIVE else []
@@ -274,14 +309,14 @@ def page(lang, kind):
 <!-- 01 Hero -->
 <section class="hero"><div class="wrap hero-grid">
  <div>
-  <p class="kicker">{L(T('MATERIAŁY DO DRUKU 3D','MATERIALS FOR 3D PRINTING'))} · ADVANCED PHOTOPOLYMERS &amp; COMPOSITES</p>
+  <p class="kicker">Advanced Photopolymers &amp; Composites</p>
   <h1>{L(T('Materiały, które poszerzają możliwości druku 3D.','Materials that expand the possibilities of 3D printing.'))}</h1>
   <p class="lead">{L(T('HELIMAC MATERIALS to polska inicjatywa badawczo-rozwojowa poświęcona zaawansowanym fotopolimerom i kompozytom. Badamy potencjał wysokolepkich formulacji, nowych matryc polimerowych oraz dodatków funkcjonalnych dla nowej generacji druku 3D. Naszym celem jest przejście od drukowania modeli do wytwarzania materiałów dopasowanych do rzeczywistych zastosowań inżynierskich.','HELIMAC MATERIALS is a Polish research and development initiative focused on advanced photopolymers and composites. We explore high-viscosity formulations, new polymer matrices and functional additives for next-generation 3D printing. Our goal is to move beyond visual prototypes towards materials engineered for real-world applications.'))}</p>
   <div class="cta-row">
-   <a class="btn btn-primary" href="#{A('technologia')}">{L(T('Poznaj technologię','Explore the technology'))} →</a>
+   <a class="btn btn-primary" href="#{A('technologia')}">{L(T('Poznaj technologię','Explore the technology'))}</a>
    <a class="btn" href="#{A('kontakt')}">{L(T('Dołącz do listy zainteresowanych','Join the interest list'))}</a>
   </div>
-  <p class="badge">RESEARCH &amp; DEVELOPMENT · {L(T('PROJEKT W ROZWOJU','PROJECT IN DEVELOPMENT'))}</p>
+  <p class="badge">{L(T('Badania i rozwój – projekt w toku','Research and development – work in progress'))}</p>
  </div>
  <figure class="hero-figure">{hero_svg().format(title=e(L(T('Gęsty fotopolimer o konsystencji pasty na cienkiej membranie','Dense paste-like photopolymer on a thin membrane'))))}
   <figcaption>{L(T('Wizualizacja koncepcyjna, nie zdjęcie produktu','Conceptual visualisation, not a product photo'))}</figcaption></figure>
@@ -314,7 +349,7 @@ def page(lang, kind):
  <h3 style="margin-top:3rem">{L(T('Porównanie zasad działania','How the methods differ'))}</h3>
  <div class="table-wrap"><table>
   <caption class="visually-hidden">{L(T('Porównanie technologii druku 3D','Comparison of 3D printing technologies'))}</caption>
-  <thead><tr><th scope="col">{L(T('METODA','METHOD'))}</th><th scope="col">{L(T('ZASADA','PRINCIPLE'))}</th><th scope="col">{L(T('PODAWANIE MATERIAŁU','MATERIAL SUPPLY'))}</th></tr></thead>
+  <thead><tr><th scope="col">{L(T('Metoda','Method'))}</th><th scope="col">{L(T('Zasada','Principle'))}</th><th scope="col">{L(T('Podawanie materiału','Material supply'))}</th></tr></thead>
   <tbody>{rows}</tbody></table></div>
  <p class="note">{L(T('Tabela objaśnia zasady, a nie ranking: każda metoda ma swoje zalety. Istnieją też inne technologie przetwarzania żywic wysokolepkich, np. VLM<sup><a href="#zr-2">[2]</a></sup>. HELIMAC MATERIALS nie jest twórcą technologii LMS i nie ma partnerstwa z żadnym producentem urządzeń.','This table explains principles, not a ranking: each method has its strengths. Other technologies for high-viscosity resins also exist, e.g. VLM<sup><a href="#src-2">[2]</a></sup>. HELIMAC MATERIALS did not invent LMS and has no partnership with any machine manufacturer.'))}</p>
 </div></section>
@@ -325,7 +360,7 @@ def page(lang, kind):
  <h2 id="mat-h">{L(T('Katalog kierunków badawczych','Research directions catalogue'))}</h2>
  <p class="lead">{L(T('Nazwy robocze. Wszystkie pozycje to <strong>kierunki planowane, nie produkty dostępne</strong>. Nie podajemy parametrów, dopóki ich nie zmierzymy; status zmienia się tylko na podstawie zatwierdzonych danych.','Working names. All entries are <strong>planned research directions, not available products</strong>. We publish no properties until we have measured them; status changes only on approved data.'))}</p>
  <div class="grid g4">{featured}</div>
- <details class="more"><summary class="btn"><span class="closed">{L(T('Zobacz wszystkie kierunki badawcze','See all research directions'))} ↓</span><span class="opened">{L(T('Zwiń','Collapse'))} ↑</span></summary>
+ <details class="more"><summary class="btn"><span class="closed">{L(T('Zobacz wszystkie kierunki badawcze','See all research directions'))}</span><span class="opened">{L(T('Zwiń','Collapse'))}</span></summary>
   <div class="grid g4">{rest}</div>
   <p class="note" style="margin-top:1.5rem">{L(T('Exploratory Research: w dłuższej perspektywie rozważamy również materiały mineralne i geopolimerowe oraz układy fenolowe i hybrydowe utwardzanie.','Exploratory Research: in the longer term we are also looking at mineral and geopolymer materials, phenolic systems and hybrid curing.'))}</p>
  </details>
@@ -395,11 +430,12 @@ def page(lang, kind):
   <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
  </form>
 </div></section>"""
-    sources_html = "" if kind == "home" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
+    sources_html = "" if kind != "materials" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
   <li id="{L(T('zr-1','src-1'))}">{L(T('Opis LMS i deklarowany limit lepkości materiału – strony producenta platformy LMS','LMS description and declared material viscosity limit – LMS platform manufacturer'))}: <a href="{SOURCE_LMS_FAQ}">{SOURCE_LMS_FAQ}</a>, <a href="{SOURCE_LMS_VISC}">{SOURCE_LMS_VISC}</a> ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
   <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
  </ol></div>"""
-    main_html = materials_html if kind == "materials" else home_main(lang, L)
+    disc_html = f""" <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>""" if kind != "project" else ""
+    main_html = {"materials": materials_html, "home": home_main(lang, L) if kind == "home" else "", "project": project_main(lang, L) if kind == "project" else ""}[kind]
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -427,7 +463,7 @@ def page(lang, kind):
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{jsonld}</script>
 </head>
-<body>
+<body class="page-{kind}">
 <a class="skip" href="#main">{L(T('Przejdź do treści','Skip to content'))}</a>
 <header class="site-head"><div class="wrap">
  <a class="brand" href="{'/' if lang=='pl' else '/en/'}" aria-label="HELIMAC – {L(T('strona główna','home'))}">
@@ -443,8 +479,8 @@ def page(lang, kind):
 
 <footer class="site-foot"><div class="wrap">
 {sources_html}
- <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>
- <div class="foot-row"><span>© 2026 Tomasz Maciąg · HELIMAC MATERIALS · Bydgoszcz</span><span>{gh_foot}<a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
+{disc_html}
+ <div class="foot-row"><span>© 2026 Tomasz Maciąg · HELIMAC · Bydgoszcz</span><span>{gh_foot}<a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
 </div></footer>
 <script src="/assets/site.js" defer></script>
 </body>
@@ -454,7 +490,8 @@ def page(lang, kind):
 
 def main():
     out = {("pl", "home"): WEB / "index.html", ("en", "home"): WEB / "en" / "index.html",
-           ("pl", "materials"): WEB / "materials" / "index.html", ("en", "materials"): WEB / "en" / "materials" / "index.html"}
+           ("pl", "materials"): WEB / "materials" / "index.html",
+           ("pl", "project"): WEB / "projekt" / "index.html", ("en", "project"): WEB / "en" / "project" / "index.html", ("en", "materials"): WEB / "en" / "materials" / "index.html"}
     for (lang, kind), f in out.items():
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(page(lang, kind), encoding="utf-8")
