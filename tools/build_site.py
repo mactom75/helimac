@@ -16,8 +16,6 @@ import os
 GITHUB_LIVE = os.environ.get("HELIMAC_GITHUB_LIVE") == "1"
 GITHUB = "https://github.com/mactom75/helimac-materials"
 EMAIL = "kontakt@helimac.pl"
-SOURCE_LMS_FAQ = "https://www.lynxel3d.com/faq/"
-SOURCE_LMS_VISC = "https://www.lynxel3d.com/"
 SOURCE_VLM = "https://supernova3d.com/production-platform/vlm-technology/"
 
 e = html.escape
