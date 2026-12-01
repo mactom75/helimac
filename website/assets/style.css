@@ -290,3 +290,14 @@ th { font-family: inherit; font-size: .8rem; letter-spacing: 0; font-weight: 600
 .ind h4 { margin: 0 0 .6rem; font-size: 1.05rem; font-stretch: 110%; }
 .ind p { font-size: .95rem; }
 .ind .ind-v { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--surface-2); color: var(--fg); font-size: .9rem; }
+
+/* LMS loop diagram */
+.diagram.lms { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+.lms-fig { margin: 0; }
+.lms-fig svg { width: 100%; display: block; border-radius: 4px; }
+.lms-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 1.2rem; }
+.lms-steps li { counter-increment: s; position: relative; padding-left: 2.6rem; }
+.lms-steps li::before { content: counter(s); position: absolute; left: 0; top: .1rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+.lms-steps h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+.lms-steps p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 860px) { .diagram.lms { grid-template-columns: 1fr; } }

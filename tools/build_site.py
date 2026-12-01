@@ -55,42 +55,47 @@ def hero_svg():
 </svg>"""
 
 
-def lms_step_svg(n):
-    """LMS principle, side view: resin is applied to a transparent film, the film carries it over the part,
-    a laser above the film cures the layer through the film, then the film peels off. Part grows upward on the platform."""
-    FY = 58                       # film level
-    film = f'<circle cx="16" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/><circle cx="184" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/>'
-    straight = f'<path d="M16 {FY-6} H184" stroke="#a7b7c9" stroke-width="2"/>'
-    platform = ('<rect x="72" y="118" width="86" height="8" fill="#a7b7c9"/>'
-                '<rect x="108" y="126" width="14" height="24" fill="#a7b7c9" opacity=".55"/>')
-    def part(top):  # cured stack from top..118
-        layers = "".join(f'<path d="M86 {y} H144" stroke="#0b0d10" stroke-width=".6" opacity=".6"/>' for y in range(top + 6, 118, 6))
-        return f'<rect x="86" y="{top}" width="58" height="{118 - top}" fill="#3a434f"/>' + layers
-    resin = lambda x, w: f'<rect x="{x}" y="{FY-5}" width="{w}" height="5" rx="1" fill="#6b2a2e" stroke="#ff4d55" stroke-width=".7"/>'
-    laser = '<rect x="92" y="10" width="46" height="12" rx="2" fill="none" stroke="#a7b7c9"/>'
-    parts = [film, platform]
-    if n == 1:      # resin applied onto the film
-        parts += [straight, part(FY),
-                  f'<rect x="22" y="{FY+26}" width="36" height="24" rx="3" fill="none" stroke="#a7b7c9"/>',
-                  f'<path d="M40 {FY+26} V{FY+4}" stroke="#e8070f" stroke-width="2" stroke-dasharray="4 4" class="flow-arrow"/>',
-                  resin(22, 36)]
-    elif n == 2:    # film transports the resin layer over the part
-        parts += [straight, part(FY), resin(84, 62),
-                  f'<path d="M30 {FY-22} H150" stroke="#e8070f" stroke-width="2" stroke-dasharray="6 6" class="flow-arrow"/>',
-                  f'<path d="M146 {FY-28} L156 {FY-22} L146 {FY-16}" fill="none" stroke="#e8070f" stroke-width="2"/>']
-    elif n == 3:    # laser above the film cures through the film
-        parts += [straight, part(FY), laser,
-                  f'<rect x="86" y="{FY-5}" width="58" height="5" fill="#e8070f" opacity=".85"/>',
-                  f'<path d="M115 22 L94 {FY-7} M115 22 L115 {FY-7} M115 22 L136 {FY-7}" stroke="#e8070f" stroke-width="1.6"/>',
-                  '<circle cx="115" cy="22" r="2.5" fill="#e8070f"/>']
-    else:           # film peels away from the cured layer
-        parts += [part(FY - 6),
-                  f'<path d="M86 {FY-6} H144" stroke="#e8070f" stroke-width="1.4"/>',
-                  f'<path d="M16 {FY-6} H82 Q 112 {FY-8} 150 {FY-30} L184 {FY-30}" fill="none" stroke="#a7b7c9" stroke-width="2"/>',
-                  f'<circle cx="184" cy="{FY-24}" r="6" fill="none" stroke="#a7b7c9"/>',
-                  f'<path d="M124 {FY-28} L138 {FY-40}" stroke="#e8070f" stroke-width="2"/><path d="M129 {FY-41} L139 {FY-41} L138 {FY-31}" fill="none" stroke="#e8070f" stroke-width="2"/>']
-        parts[0] = f'<circle cx="16" cy="{FY}" r="6" fill="none" stroke="#a7b7c9"/>'
-    return '<svg viewBox="0 0 200 150" aria-hidden="true" focusable="false">' + "".join(parts) + "</svg>"
+def lms_loop_svg(title=""):
+    """LMS principle, side section: a closed loop of transparent film (vertical rectangle on 4 rollers) turns clockwise.
+    Resin is applied on the outer face at the top, carried down the right side, laid onto the part on the table at the bottom,
+    cured by a laser placed INSIDE the loop (exposing downward through the film); the table moves sideways with the film;
+    the film rises on the left side and returns to the top for fresh resin."""
+    R, F, A, D = "#a7b7c9", "#e8070f", "#ff4d55", "#6b2a2e"
+    badge = lambda x, y, n: f'<circle cx="{x}" cy="{y}" r="13" fill="{F}"/><text x="{x}" y="{y+5}" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="14" fill="#fff">{n}</text>'
+    arrow = lambda d, hx, hy, ang: (f'<path d="{d}" fill="none" stroke="{F}" stroke-width="2.4"/>'
+                                    f'<path d="M0 -6 L10 0 L0 6Z" fill="{F}" transform="translate({hx} {hy}) rotate({ang})"/>')
+    layers = "".join(f'<path d="M330 {y} H470" stroke="#0b0d10" stroke-width=".8" opacity=".6"/>' for y in range(318, 372, 8))
+    return f"""<svg viewBox="190 0 420 430" role="img" aria-label="{title}">
+<rect x="190" y="0" width="420" height="430" fill="#0b0d10"/>
+<!-- rollers -->
+{''.join(f'<circle cx="{cx}" cy="{cy}" r="30" fill="#15191f" stroke="{R}" stroke-width="1.2"/><circle cx="{cx}" cy="{cy}" r="4" fill="{R}"/>' for cx, cy in ((336, 96), (464, 96), (464, 264), (336, 264)))}
+<!-- film loop -->
+<rect x="300" y="60" width="200" height="240" rx="36" fill="none" stroke="{R}" stroke-width="2.4"/>
+<!-- resin on outer face: top (from applicator) -> right side -> bottom up to the exposure line -->
+<path d="M400 55 H464 A41 41 0 0 1 505 96 V264 A41 41 0 0 1 464 305 H420" fill="none" stroke="{D}" stroke-width="8" stroke-linejoin="round"/>
+<path d="M400 55 H464 A41 41 0 0 1 505 96 V264 A41 41 0 0 1 464 305 H420" fill="none" stroke="{A}" stroke-width=".8" transform="translate(0 0)"/>
+<!-- applicator -->
+<rect x="372" y="10" width="40" height="26" rx="3" fill="none" stroke="{R}"/>
+<path d="M392 36 V48" stroke="{F}" stroke-width="2.4" stroke-dasharray="4 3"/>
+<!-- table + part -->
+<rect x="215" y="372" width="370" height="12" fill="{R}"/>
+<rect x="330" y="310" width="140" height="62" fill="#3a434f"/>{layers}
+<!-- layer being cured (exposure zone) and fresh cured layer moving left with the table -->
+<rect x="384" y="301" width="36" height="9" fill="{F}"/>
+<rect x="330" y="304" width="54" height="6" fill="{F}" opacity=".55"/>
+<!-- laser inside the loop -->
+<rect x="374" y="196" width="52" height="22" rx="3" fill="#15191f" stroke="{R}"/>
+<path d="M400 218 L386 297 M400 218 L400 297 M400 218 L414 297" stroke="{F}" stroke-width="1.6"/>
+<!-- motion arrows -->
+{arrow("M430 30 H470", 470, 30, 0)}
+{arrow("M540 150 V215", 540, 215, 90)}
+{arrow("M260 230 V160", 260, 160, -90)}
+{arrow("M470 404 H340", 340, 404, 180)}
+<path d="M400 120 m-26 0 a26 26 0 1 1 26 26" fill="none" stroke="{R}" stroke-width="1.4" opacity=".7"/>
+<path d="M0 -5 L8 0 L0 5Z" fill="{R}" opacity=".8" transform="translate(400 146) rotate(180)"/>
+<!-- step badges -->
+{badge(354, 23, 1)}{badge(565, 182, 2)}{badge(452, 207, 3)}{badge(260, 278, 4)}
+</svg>"""
 
 
 import random
@@ -247,25 +252,24 @@ def page(lang, kind):
                    f'<a href="{path[other]}" hreflang="{other}" lang="{other}">{other.upper()}</a>')
 
     steps = [
-        (T("Nałożenie żywicy", "Resin coating"), T("Cienka warstwa żywicy jest nakładana na przezroczystą folię.", "A thin layer of resin is applied to a transparent film.")),
-        (T("Transport folią", "Film transport"), T("Folia przenosi warstwę żywicy nad wydruk, do strefy naświetlania.", "The film carries the resin layer over the part, into the exposure zone.")),
-        (T("Naświetlanie od góry", "Exposure from above"), T("Laser nad folią naświetla przez nią wybrany obszar i utwardza warstwę.", "A laser above the film cures the selected area through the film.")),
-        (T("Oderwanie folii", "Film peel-off"), T("Folia odrywa się od utwardzonej warstwy, która zostaje na wydruku. Cykl się powtarza.", "The film peels off the cured layer, which stays on the part. The cycle repeats.")),
+        (T("Nałożenie żywicy", "Resin coating"), T("Folia tworzy zamkniętą pętlę na rolkach. Na górze pętli żywica jest nakładana cienką warstwą na zewnętrzną stronę folii.", "The film forms a closed loop on rollers. At the top of the loop, resin is applied as a thin layer to the outer face of the film.")),
+        (T("Transport w dół", "Transport down"), T("Pętla obraca się i przenosi warstwę żywicy po boku w dół, na spód pętli.", "The loop turns and carries the resin layer down the side to the bottom of the loop.")),
+        (T("Naświetlanie przez folię", "Exposure through the film"), T("Na dole żywica styka się z wydrukiem na stole. Laser umieszczony wewnątrz pętli naświetla warstwę od góry, przez folię. Stół przesuwa się w poziomie z tą samą prędkością co folia.", "At the bottom, the resin meets the part on the table. A laser inside the loop cures the layer from above, through the film. The table moves sideways at the same speed as the film.")),
+        (T("Powrót folii", "Film return"), T("Folia odchodzi w górę, a utwardzona warstwa zostaje na wydruku. Pętla wraca na górę po kolejną warstwę żywicy – proces działa w kółko.", "The film rises away and the cured layer stays on the part. The loop returns to the top for the next resin layer – the process runs continuously.")),
     ]
-    steps_html = "".join(
-        f'<li><figure>{lms_step_svg(i+1)}<figcaption><h3>{e(L(h))}</h3><p>{e(L(p))}</p></figcaption></figure></li>'
-        for i, (h, p) in enumerate(steps))
+    steps_html = "".join(f'<li><h3>{e(L(h))}</h3><p>{e(L(p))}</p></li>' for h, p in steps)
+    lms_svg = lms_loop_svg(e(L(T("Schemat LMS: pętla folii, nakładanie żywicy, laser wewnątrz pętli, stół z wydrukiem", "LMS diagram: film loop, resin coating, laser inside the loop, table with the part"))))
 
     tech_rows = [
         ("SLA", T("Punktowy laser selektywnie naświetla żywicę w kadzi.", "A point laser selectively cures resin in a vat."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
         ("MSLA / LCD", T("Cała warstwa naświetlana przez maskę LCD.", "The whole layer is exposed through an LCD mask."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
         ("DLP", T("Warstwa naświetlana obrazem z projektora.", "The layer is exposed by a projected image."), T("żywica rozlewa się samodzielnie", "resin must level by itself")),
-        ("LMS", T("Folia nakłada warstwę żywicy na wydruk, laser naświetla ją od góry przez folię.", "A film places a resin layer on the part; a laser cures it from above through the film."), T("warstwa nakładana folią", "layer applied by the film")),
+        ("LMS", T("Obracająca się pętla folii układa warstwę żywicy na wydruku; laser wewnątrz pętli naświetla ją przez folię.", "A rotating film loop lays a resin layer onto the part; a laser inside the loop cures it through the film."), T("warstwa nakładana pętlą folii", "layer applied by the film loop")),
         ("FDM / FFF", T("Stopiony termoplast wyciskany przez dyszę.", "Molten thermoplastic extruded through a nozzle."), T("inna klasa materiałów (termoplasty)", "a different material class (thermoplastics)")),
     ]
     ind = [
-        (T("LMS – folia z laserem od góry", "LMS – film with laser from above"),
-         T("Żywica jest nakładana cienką warstwą na przezroczystą folię, folia przenosi ją nad wydruk, a laser utwardza warstwę od góry przez folię.", "Resin is applied as a thin layer onto a transparent film, the film carries it over the part and a laser cures it from above through the film."),
+        (T("LMS – obracająca się pętla folii", "LMS – rotating film loop"),
+         T("Żywica jest nakładana na górze pętli folii, pętla układa ją na wydruku, a laser wewnątrz pętli utwardza warstwę przez folię. Stół jedzie w poziomie razem z folią.", "Resin is applied at the top of a film loop, the loop lays it onto the part and a laser inside the loop cures it through the film. The table travels sideways with the film."),
          T("Warstwę nakłada mechanizm, więc żywica nie musi sama spływać. Producent jednej z platform deklaruje materiały do 300 Pa·s.", "A mechanism places the layer, so the resin never has to flow by itself. One platform maker declares materials up to 300 Pa·s.")),
         (T("Laminowanie na folii transferowej (VLM)", "Transfer-film lamination (VLM)"),
          T("Wałek pobiera żywicę ze zbiornika i laminuje cienką warstwę na spodzie przezroczystej folii. Folia przenosi ją do pola roboczego, gdzie światło UV przez ekran LCD utwardza warstwę; platforma odsuwa się i odrywa ją od folii, a niewykorzystana żywica wraca do zbiornika.", "A roller picks resin up from a reservoir and laminates a thin layer onto the underside of a transparent film. The film carries it to the build area, where UV light through an LCD screen cures the layer; the platform retracts, peeling it from the film, and unused resin returns to the reservoir."),
@@ -367,8 +371,8 @@ def page(lang, kind):
 <section id="{A('technologia')}" aria-labelledby="lms-h"><div class="wrap">
  <p class="kicker"><b>03</b>{L(T('Technologia','Technology'))}</p>
  <h2 id="lms-h">{L(T('Czym jest LMS?','What is LMS?'))}</h2>
- <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której żywica jest nakładana cienką warstwą na przezroczystą folię (membranę). Folia przenosi ją nad wydruk, laser naświetla warstwę od góry przez folię, a potem folia odrywa się od utwardzonej warstwy. Cykl powtarza się do zakończenia wydruku. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which resin is applied as a thin layer onto a transparent film (membrane). The film carries it over the part, a laser cures the layer from above through the film, and then the film peels off the cured layer. The cycle repeats until the print is complete. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
- <div class="diagram"><ol class="steps-4">{steps_html}</ol></div>
+ <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której przezroczysta folia (membrana) tworzy zamkniętą, obracającą się pętlę. Na górze pętli nakładana jest cienka warstwa żywicy, folia przenosi ją w dół i układa na wydruku, a laser umieszczony wewnątrz pętli naświetla ją od góry przez folię. Stół przesuwa się w poziomie razem z folią, a folia wraca na górę po kolejną warstwę. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which a transparent film (membrane) forms a closed, rotating loop. A thin resin layer is applied at the top of the loop, the film carries it down and lays it onto the part, and a laser inside the loop cures it from above through the film. The table moves sideways together with the film, and the film returns to the top for the next layer. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
+ <div class="diagram lms"><figure class="lms-fig">{lms_svg}</figure><ol class="lms-steps">{steps_html}</ol></div>
  <p class="note">{L(T('Schemat poglądowy zasady działania, nie rysunek techniczny konkretnego urządzenia.','Illustrative diagram of the principle, not a technical drawing of a specific machine.'))}</p>
 
  <div class="factbox"><span class="val">≤ 300&nbsp;Pa·s</span>
