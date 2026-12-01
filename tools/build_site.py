@@ -126,15 +126,58 @@ def anchor(key, lang):
     raise KeyError(key)
 
 
-def page(lang):
+# Second tab "HELIMAC projekt" (vehicle). Hidden until the owner decides to show it.
+SHOW_PROJECT = False
+PROJECT_URL = {"pl": "/projekt/", "en": "/en/project/"}
+
+
+def home_main(lang, L):
+    mat = "/materials/" if lang == "pl" else "/en/materials/"
+    a_t = "technologia" if lang == "pl" else "technology"
+    a_m = "materialy" if lang == "pl" else "materials"
+    a_c = "kontakt" if lang == "pl" else "contact"
+    project_card = ""
+    if SHOW_PROJECT:
+        project_card = f"""<a class="door" href="{PROJECT_URL[lang]}"><div class="door-txt"><p class="kicker">HELIMAC</p>
+<h2>{L(T('HELIMAC projekt','HELIMAC project'))}</h2><p>{L(T('Projekt pojazdu HELIMAC.','The HELIMAC vehicle project.'))}</p><span class="btn">{L(T('Wejdź','Enter'))} →</span></div></a>"""
+    return f"""<section class="home-hero"><div class="wrap">
+ <p class="kicker">HELIMAC · BYDGOSZCZ</p>
+ <h1>{L(T('Wybierz dział','Choose a section'))}</h1>
+</div></section>
+<section class="doors" aria-label="{L(T('Działy HELIMAC','HELIMAC sections'))}"><div class="wrap doors-grid{' two' if SHOW_PROJECT else ''}">
+ <a class="door door-main" href="{mat}">
+  <div class="door-txt">
+   <p class="kicker">HELIMAC MATERIALS</p>
+   <h2>Materials · {L(T('druk 3D','3D printing'))}</h2>
+   <p>{L(T('Zaawansowane fotopolimery utwardzane światłem UV i kompozyty do druku 3D. Badamy wysokolepkie materiały dla technologii LMS i nowej generacji fotopolimeryzacji.','Advanced UV-curable photopolymers and composites for 3D printing. We research high-viscosity materials for LMS and next-generation photopolymerisation.'))}</p>
+   <span class="btn btn-primary">{L(T('Wejdź','Enter'))} →</span>
+   <p class="badge">RESEARCH &amp; DEVELOPMENT · {L(T('PROJEKT W ROZWOJU','PROJECT IN DEVELOPMENT'))}</p>
+  </div>
+  <figure class="hero-figure">{hero_svg().format(title=e(L(T('Gęsty fotopolimer na membranie – wizualizacja koncepcyjna','Dense photopolymer on a membrane – conceptual visualisation'))))}</figure>
+ </a>
+ {project_card}
+</div>
+<div class="wrap"><ul class="doclinks quick">
+ <li><a href="{mat}#{a_t}">{L(T('Technologia LMS','LMS technology'))}<small>{L(T('Jak działa druk z wysokolepkich żywic','How printing with high-viscosity resins works'))}</small></a></li>
+ <li><a href="{mat}#{a_m}">{L(T('Rodziny materiałów','Material families'))}<small>{L(T('Kierunki badawcze','Research directions'))}</small></a></li>
+ <li><a href="{mat}#{a_c}">{L(T('Kontakt','Contact'))}<small>{L(T('Współpraca i lista zainteresowanych','Collaboration and interest list'))}</small></a></li>
+</ul></div></section>"""
+
+
+def page(lang, kind):
     L = lambda t: t[lang]
     A = lambda k: anchor(k, lang)
     other = "en" if lang == "pl" else "pl"
-    url = SITE + ("/" if lang == "pl" else "/en/")
+    path = {"pl": "/materials/" if kind == "materials" else "/", "en": "/en/materials/" if kind == "materials" else "/en/"}
+    url = SITE + path[lang]
     title = L(T("HELIMAC MATERIALS | Zaawansowane fotopolimery i kompozyty do druku 3D",
                 "HELIMAC MATERIALS | Advanced photopolymers and composites for 3D printing"))
     desc = L(T("Polska inicjatywa badawczo-rozwojowa: wysokolepkie fotopolimery utwardzane światłem UV, kompozyty i technologia LMS. Projekt w fazie badań.",
                "Polish R&D initiative: high-viscosity UV-curable photopolymers, composites and LMS technology. Early-stage research."))
+    if kind == "home":
+        title = L(T("HELIMAC | Materials – materiały do druku 3D", "HELIMAC | Materials – materials for 3D printing"))
+        desc = L(T("HELIMAC z Bydgoszczy. HELIMAC MATERIALS: badania nad wysokolepkimi fotopolimerami utwardzanymi UV i kompozytami do druku 3D, technologia LMS.",
+                   "HELIMAC from Bydgoszcz, Poland. HELIMAC MATERIALS: research on high-viscosity UV-curable photopolymers and composites for 3D printing, LMS technology."))
     st = DATA["statuses"]
 
     def mat_card(m):
@@ -147,9 +190,19 @@ def page(lang):
     featured = "".join(mat_card(m) for m in DATA["families"] if m.get("featured") and m["publication_approved"])
     rest = "".join(mat_card(m) for m in DATA["families"] if not m.get("featured") and m["publication_approved"])
 
-    nav_items = "".join(f'<li><a href="#{(pl if lang=="pl" else en)}">{e(L(lbl))}</a></li>' for pl, en, lbl in NAV)
+    HOME = "/" if lang == "pl" else "/en/"
+    brand_sub = ('<span>MATERIALS<small>' + L(T('druk 3D', '3D printing')) + '</small></span>') if kind == "materials" else ""
+    MAT = HOME + "materials/"
+    gnav = [(HOME, T("Start", "Home"), kind == "home")]
+    if SHOW_PROJECT:
+        gnav.append((PROJECT_URL[lang], T("HELIMAC projekt", "HELIMAC project"), False))
+    gnav.append((MAT, T("Materials · druk 3D", "Materials · 3D printing"), kind == "materials"))
+    gnav.append((MAT + "#" + A("kontakt"), T("Kontakt", "Contact"), False))
+    CUR = ' aria-current="page"'
+    nav_items = "".join(f'<li><a href="{h}"{CUR if cur else ""}>{e(L(lbl))}</a></li>' for h, lbl, cur in gnav)
+    subnav = "".join(f'<li><a href="#{(pl if lang=="pl" else en)}">{e(L(lbl))}</a></li>' for pl, en, lbl in NAV)
     lang_switch = (f'<span aria-current="true" lang="{lang}">{lang.upper()}</span>'
-                   f'<a href="{"/en/" if lang=="pl" else "/"}" hreflang="{other}" lang="{other}">{other.upper()}</a>')
+                   f'<a href="{path[other]}" hreflang="{other}" lang="{other}">{other.upper()}</a>')
 
     steps = [
         (T("Dostarczenie materiału", "Material delivery"), T("Porcja żywicy trafia na cienką membranę.", "A portion of resin is placed on a thin membrane.")),
@@ -210,50 +263,14 @@ def page(lang):
     same_as = [GITHUB] if GITHUB_LIVE else []
 
     jsonld = json.dumps({"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": SITE + "/#org", "name": "HELIMAC MATERIALS", "url": SITE + "/",
+        {"@type": "Organization", "@id": SITE + "/#org", "name": "HELIMAC", "url": SITE + "/",
          "logo": SITE + "/assets/img/logo-dark-600.webp", "email": EMAIL,
          "address": {"@type": "PostalAddress", "addressLocality": "Bydgoszcz", "addressCountry": "PL"},
          "sameAs": same_as},
         {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "HELIMAC MATERIALS",
          "inLanguage": ["pl", "en"], "publisher": {"@id": SITE + "/#org"}}]}, ensure_ascii=False)
 
-    return f"""<!doctype html>
-<html lang="{lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="pl" href="{SITE}/">
-<link rel="alternate" hreflang="en" href="{SITE}/en/">
-<link rel="alternate" hreflang="x-default" href="{SITE}/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="HELIMAC MATERIALS">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/img/og-helimac-materials.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:locale" content="{'pl_PL' if lang=='pl' else 'en_GB'}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0d10">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{jsonld}</script>
-</head>
-<body>
-<a class="skip" href="#main">{L(T('Przejdź do treści','Skip to content'))}</a>
-<header class="site-head"><div class="wrap">
- <a class="brand" href="{'/' if lang=='pl' else '/en/'}" aria-label="HELIMAC MATERIALS – {L(T('strona główna','home'))}">
-  <img src="/assets/img/logo-dark-320.webp" srcset="/assets/img/logo-dark-320.webp 320w, /assets/img/logo-dark-600.webp 600w" sizes="92px" width="92" height="41" alt="HELIMAC"><span>MATERIALS<small>{L(T('druk 3D','3D printing'))}</small></span></a>
- <nav class="nav" id="nav" aria-label="{L(T('Główne menu','Main menu'))}"><ul>{nav_items}</ul></nav>
- <div class="lang" aria-label="{L(T('Język','Language'))}">{lang_switch}</div>
- <button class="menu-btn" aria-expanded="false" aria-controls="nav">{L(T('Menu','Menu'))}</button>
-</div></header>
-
-<main id="main">
+    materials_html = f"""<nav class="subnav" aria-label="{L(T('Sekcje HELIMAC MATERIALS','HELIMAC MATERIALS sections'))}"><div class="wrap"><ul>{subnav}</ul></div></nav>
 <!-- 01 Hero -->
 <section class="hero"><div class="wrap hero-grid">
  <div>
@@ -377,14 +394,55 @@ def page(lang):
   <button class="btn btn-primary" type="submit">{L(T('Otrzymuj aktualizacje / wyślij','Get updates / send'))}</button>
   <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
  </form>
-</div></section>
+</div></section>"""
+    sources_html = "" if kind == "home" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
+  <li id="{L(T('zr-1','src-1'))}">{L(T('Opis LMS i deklarowany limit lepkości materiału – strony producenta platformy LMS','LMS description and declared material viscosity limit – LMS platform manufacturer'))}: <a href="{SOURCE_LMS_FAQ}">{SOURCE_LMS_FAQ}</a>, <a href="{SOURCE_LMS_VISC}">{SOURCE_LMS_VISC}</a> ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
+  <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
+ </ol></div>"""
+    main_html = materials_html if kind == "materials" else home_main(lang, L)
+
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="pl" href="{SITE}{path['pl']}">
+<link rel="alternate" hreflang="en" href="{SITE}{path['en']}">
+<link rel="alternate" hreflang="x-default" href="{SITE}{path['pl']}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HELIMAC MATERIALS">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/img/og-helimac-materials.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="{'pl_PL' if lang=='pl' else 'en_GB'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">{jsonld}</script>
+</head>
+<body>
+<a class="skip" href="#main">{L(T('Przejdź do treści','Skip to content'))}</a>
+<header class="site-head"><div class="wrap">
+ <a class="brand" href="{'/' if lang=='pl' else '/en/'}" aria-label="HELIMAC – {L(T('strona główna','home'))}">
+  <img src="/assets/img/logo-dark-320.webp" srcset="/assets/img/logo-dark-320.webp 320w, /assets/img/logo-dark-600.webp 600w" sizes="92px" width="92" height="41" alt="HELIMAC">{brand_sub}</a>
+ <nav class="nav" id="nav" aria-label="{L(T('Główne menu','Main menu'))}"><ul>{nav_items}</ul></nav>
+ <div class="lang" aria-label="{L(T('Język','Language'))}">{lang_switch}</div>
+ <button class="menu-btn" aria-expanded="false" aria-controls="nav">{L(T('Menu','Menu'))}</button>
+</div></header>
+
+<main id="main">
+{main_html}
 </main>
 
 <footer class="site-foot"><div class="wrap">
- <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
-  <li id="{L(T('zr-1','src-1'))}">{L(T('Opis LMS i deklarowany limit lepkości materiału – strony producenta platformy LMS','LMS description and declared material viscosity limit – LMS platform manufacturer'))}: <a href="{SOURCE_LMS_FAQ}">{SOURCE_LMS_FAQ}</a>, <a href="{SOURCE_LMS_VISC}">{SOURCE_LMS_VISC}</a> ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
-  <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
- </ol></div>
+{sources_html}
  <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>
  <div class="foot-row"><span>© 2026 Tomasz Maciąg · HELIMAC MATERIALS · Bydgoszcz</span><span>{gh_foot}<a href="mailto:{EMAIL}">{EMAIL}</a></span></div>
 </div></footer>
@@ -395,9 +453,12 @@ def page(lang):
 
 
 def main():
-    (WEB / "index.html").write_text(page("pl"), encoding="utf-8")
-    (WEB / "en" / "index.html").write_text(page("en"), encoding="utf-8")
-    print("built:", WEB / "index.html", WEB / "en" / "index.html")
+    out = {("pl", "home"): WEB / "index.html", ("en", "home"): WEB / "en" / "index.html",
+           ("pl", "materials"): WEB / "materials" / "index.html", ("en", "materials"): WEB / "en" / "materials" / "index.html"}
+    for (lang, kind), f in out.items():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(page(lang, kind), encoding="utf-8")
+        print("built:", f)
 
 
 if __name__ == "__main__":
