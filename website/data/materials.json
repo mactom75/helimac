@@ -20,6 +20,10 @@
   "available": {
    "pl": "Dostępny",
    "en": "Available"
+  },
+  "in_development": {
+   "pl": "W rozwoju",
+   "en": "In development"
   }
  },
  "families": [
@@ -29,23 +33,27 @@
    "featured": true,
    "texture": "smooth",
    "description": {
-    "pl": "Materiał odniesienia do oceny powtarzalności procesu i jakości wydruku.",
-    "en": "Reference material for assessing process repeatability and print quality."
+    "pl": "Uniwersalna baza do precyzyjnych wydruków i prototypów.",
+    "en": "General-purpose baseline for precise prints and prototypes."
    },
    "target_properties": {
-    "pl": "powtarzalność wymiarowa, jakość powierzchni",
-    "en": "dimensional repeatability, surface quality"
+    "pl": "dokładność, skurcz, rozciąganie",
+    "en": "accuracy, shrinkage, tensile strength"
    },
    "intended_applications": {
-    "pl": "prototypy, geometria",
-    "en": "prototypes, geometry"
+    "pl": "Modele, obudowy, prototypy",
+    "en": "Models, housings, prototypes"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/standard.webp"
+   "image": "/assets/img/materials/standard.webp",
+   "category": "general",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "tough",
@@ -53,23 +61,27 @@
    "featured": true,
    "texture": "smooth",
    "description": {
-    "pl": "Kierunek badań nad odpornością na pękanie i udarnością.",
-    "en": "Research direction on fracture resistance and impact strength."
+    "pl": "Podwyższona udarność i odporność na pękanie jako cel.",
+    "en": "Targeting improved impact and fracture resistance."
    },
    "target_properties": {
-    "pl": "udarność, odporność na pękanie",
-    "en": "impact strength, fracture resistance"
+    "pl": "udarność, wydłużenie, zmęczenie",
+    "en": "impact, elongation, fatigue"
    },
    "intended_applications": {
-    "pl": "uchwyty, oprzyrządowanie",
-    "en": "fixtures, tooling"
+    "pl": "Uchwyty, osłony, przyrządy",
+    "en": "Brackets, covers, jigs"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/tough.webp"
+   "image": "/assets/img/materials/tough.webp",
+   "category": "mechanical",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "glass",
@@ -77,95 +89,27 @@
    "featured": true,
    "texture": "fiber",
    "description": {
-    "pl": "Kompozyty z dodatkami szklanymi, ukierunkowane na sztywność.",
-    "en": "Composites with glass additives, aimed at stiffness."
+    "pl": "Kompozyty z włóknem szklanym, cel: sztywność i stabilność.",
+    "en": "Glass-fibre composites targeting stiffness and stability."
    },
    "target_properties": {
-    "pl": "moduł sprężystości, stabilność wymiarowa",
-    "en": "elastic modulus, dimensional stability"
+    "pl": "moduł, zginanie, skurcz",
+    "en": "modulus, flexure, shrinkage"
    },
    "intended_applications": {
-    "pl": "części techniczne",
-    "en": "technical parts"
+    "pl": "Oprzyrządowanie, korpusy",
+    "en": "Tooling, housings"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/glass.webp"
-  },
-  {
-   "slug": "flex",
-   "family": "HELIMAC FLEX",
-   "featured": true,
-   "texture": "wave",
-   "description": {
-    "pl": "Elastyczność i powrót sprężysty po odkształceniu.",
-    "en": "Flexibility and elastic recovery after deformation."
-   },
-   "target_properties": {
-    "pl": "wydłużenie, powrót sprężysty, twardość",
-    "en": "elongation, elastic recovery, hardness"
-   },
-   "intended_applications": {
-    "pl": "elementy odkształcalne",
-    "en": "deformable parts"
-   },
-   "status": "planned",
-   "compatibility_status": "unverified",
-   "evidence_links": [],
-   "last_review": "2026-12-01",
-   "publication_approved": true,
-   "image": "/assets/img/materials/flex.webp"
-  },
-  {
-   "slug": "heat",
-   "family": "HELIMAC HEAT",
-   "featured": true,
-   "texture": "grid",
-   "description": {
-    "pl": "Zachowanie materiału w podwyższonej temperaturze.",
-    "en": "Material behaviour at elevated temperature."
-   },
-   "target_properties": {
-    "pl": "temperatura ugięcia, stabilność termiczna",
-    "en": "deflection temperature, thermal stability"
-   },
-   "intended_applications": {
-    "pl": "obudowy i oprzyrządowanie",
-    "en": "housings and tooling"
-   },
-   "status": "planned",
-   "compatibility_status": "unverified",
-   "evidence_links": [],
-   "last_review": "2026-12-01",
-   "publication_approved": true,
-   "image": "/assets/img/materials/heat.webp"
-  },
-  {
-   "slug": "ceramic",
-   "family": "HELIMAC CERAMIC",
-   "featured": true,
-   "texture": "mineral",
-   "description": {
-    "pl": "Kompozyty z wypełniaczami mineralnymi lub ceramicznymi.",
-    "en": "Composites with mineral or ceramic fillers."
-   },
-   "target_properties": {
-    "pl": "sztywność, twardość powierzchni, zużycie",
-    "en": "stiffness, surface hardness, wear"
-   },
-   "intended_applications": {
-    "pl": "sztywność, powierzchnie techniczne",
-    "en": "stiffness, technical surfaces"
-   },
-   "status": "planned",
-   "compatibility_status": "unverified",
-   "evidence_links": [],
-   "last_review": "2026-12-01",
-   "publication_approved": true,
-   "image": "/assets/img/materials/ceramic.webp"
+   "image": "/assets/img/materials/glass.webp",
+   "category": "composite",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "basalt",
@@ -173,23 +117,27 @@
    "featured": true,
    "texture": "fiber",
    "description": {
-    "pl": "Kompozyty z dodatkami bazaltowymi.",
-    "en": "Composites with basalt additives."
+    "pl": "Kompozyty z włóknem bazaltowym.",
+    "en": "Basalt-fibre composites."
    },
    "target_properties": {
-    "pl": "sztywność, wytrzymałość na zginanie",
-    "en": "stiffness, flexural strength"
+    "pl": "zginanie, udarność, HDT",
+    "en": "flexure, impact, HDT"
    },
    "intended_applications": {
-    "pl": "wzmocnienia",
-    "en": "reinforcement"
+    "pl": "Sztywne komponenty warsztatowe",
+    "en": "Stiff workshop components"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/basalt.webp"
+   "image": "/assets/img/materials/basalt.webp",
+   "category": "composite",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "carbon",
@@ -197,23 +145,27 @@
    "featured": true,
    "texture": "carbon",
    "description": {
-    "pl": "Kompozyty z dodatkami węglowymi.",
-    "en": "Composites with carbon additives."
+    "pl": "Włókno węglowe jako kierunek zwiększania sztywności właściwej.",
+    "en": "Carbon fibre for potential specific stiffness gains."
    },
    "target_properties": {
-    "pl": "sztywność względem masy",
-    "en": "stiffness-to-weight ratio"
+    "pl": "moduł, gęstość, adhezja",
+    "en": "modulus, density, adhesion"
    },
    "intended_applications": {
-    "pl": "sztywność i kompromisy masowo-objętościowe",
-    "en": "stiffness and mass/volume trade-offs"
+    "pl": "Lekkie, sztywne prototypy",
+    "en": "Light, stiff prototypes"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/carbon.webp"
+   "image": "/assets/img/materials/carbon.webp",
+   "category": "composite",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "graphene",
@@ -221,47 +173,111 @@
    "featured": false,
    "texture": "hex",
    "description": {
-    "pl": "Eksploracja nanododatków węglowych.",
-    "en": "Exploration of carbon nano-additives."
+    "pl": "Grafenowe i pokrewne dodatki węglowe do funkcjonalnych kompozytów.",
+    "en": "Graphene and related carbon additives for functional composites."
    },
    "target_properties": {
-    "pl": "modyfikacja właściwości matrycy",
-    "en": "matrix property modification"
+    "pl": "dyspersja, przewodnictwo, rozciąganie",
+    "en": "dispersion, conductivity, tensile"
    },
    "intended_applications": {
-    "pl": "modyfikacja właściwości matrycy",
-    "en": "matrix property modification"
+    "pl": "Demonstratory funkcji materiału",
+    "en": "Functional material demonstrators"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/graphene.webp"
+   "image": "/assets/img/materials/graphene.webp",
+   "category": "functional",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
-   "slug": "light",
-   "family": "HELIMAC LIGHT",
-   "featured": false,
-   "texture": "foam",
+   "slug": "ceramic",
+   "family": "HELIMAC CERAMIC",
+   "featured": true,
+   "texture": "mineral",
    "description": {
-    "pl": "Obniżenie gęstości kompozytu.",
-    "en": "Reducing composite density."
+    "pl": "Mineralne i ceramiczne napełniacze, cel: sztywność i odporność na zużycie.",
+    "en": "Mineral and ceramic fillers targeting stiffness and wear resistance."
    },
    "target_properties": {
-    "pl": "gęstość, sztywność właściwa",
-    "en": "density, specific stiffness"
+    "pl": "ścieranie, twardość, skurcz",
+    "en": "wear, hardness, shrinkage"
    },
    "intended_applications": {
-    "pl": "lekkie prototypy",
-    "en": "lightweight prototypes"
+    "pl": "Próbki ścierne, oprzyrządowanie",
+    "en": "Wear coupons, tooling"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/light.webp"
+   "image": "/assets/img/materials/ceramic.webp",
+   "category": "composite",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
+  },
+  {
+   "slug": "flex",
+   "family": "HELIMAC FLEX",
+   "featured": true,
+   "texture": "wave",
+   "description": {
+    "pl": "Elastyczne fotopolimery, cel: odkształcenie odwracalne.",
+    "en": "Flexible photopolymers targeting elastic recovery."
+   },
+   "target_properties": {
+    "pl": "Shore A, wydłużenie, odkształcenie trwałe",
+    "en": "Shore A, elongation, compression set"
+   },
+   "intended_applications": {
+    "pl": "Elementy tłumiące, elastyczne osłony",
+    "en": "Damping elements, flexible covers"
+   },
+   "status": "in_development",
+   "compatibility_status": "unverified",
+   "evidence_links": [],
+   "last_review": "2026-12-01",
+   "publication_approved": true,
+   "image": "/assets/img/materials/flex.webp",
+   "category": "mechanical",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
+  },
+  {
+   "slug": "heat",
+   "family": "HELIMAC HEAT",
+   "featured": true,
+   "texture": "grid",
+   "description": {
+    "pl": "Formulacje projektowane z myślą o podwyższonej temperaturze.",
+    "en": "Formulations targeting elevated-temperature service."
+   },
+   "target_properties": {
+    "pl": "HDT, Tg, starzenie cieplne",
+    "en": "HDT, Tg, thermal ageing"
+   },
+   "intended_applications": {
+    "pl": "Przyrządy, prototypy termiczne",
+    "en": "Jigs, thermal prototypes"
+   },
+   "status": "in_development",
+   "compatibility_status": "unverified",
+   "evidence_links": [],
+   "last_review": "2026-12-01",
+   "publication_approved": true,
+   "image": "/assets/img/materials/heat.webp",
+   "category": "functional",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "thermal",
@@ -269,23 +285,55 @@
    "featured": false,
    "texture": "grid",
    "description": {
-    "pl": "Przewodność cieplna lub izolacyjność, badane w oddzielnych wariantach.",
-    "en": "Thermal conductivity or insulation, studied as separate variants."
+    "pl": "Kompozyty projektowane pod transport ciepła.",
+    "en": "Composites targeting heat transport."
    },
    "target_properties": {
-    "pl": "przewodność cieplna",
-    "en": "thermal conductivity"
+    "pl": "przewodność cieplna, izolacyjność elektryczna",
+    "en": "thermal conductivity, electrical insulation"
    },
    "intended_applications": {
-    "pl": "zarządzanie ciepłem",
-    "en": "thermal management"
+    "pl": "Demonstratory zarządzania ciepłem",
+    "en": "Thermal management demonstrators"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/thermal.webp"
+   "image": "/assets/img/materials/thermal.webp",
+   "category": "functional",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
+  },
+  {
+   "slug": "light",
+   "family": "HELIMAC LIGHT",
+   "featured": false,
+   "texture": "foam",
+   "description": {
+    "pl": "Obniżona gęstość przy zachowaniu wymaganej funkcji.",
+    "en": "Reduced density while retaining required function."
+   },
+   "target_properties": {
+    "pl": "gęstość, moduł właściwy, udarność",
+    "en": "density, specific modulus, impact"
+   },
+   "intended_applications": {
+    "pl": "Lekkie osłony i prototypy",
+    "en": "Light covers and prototypes"
+   },
+   "status": "in_development",
+   "compatibility_status": "unverified",
+   "evidence_links": [],
+   "last_review": "2026-12-01",
+   "publication_approved": true,
+   "image": "/assets/img/materials/light.webp",
+   "category": "functional",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "esd",
@@ -293,23 +341,27 @@
    "featured": false,
    "texture": "dots",
    "description": {
-    "pl": "Kontrola właściwości elektrostatycznych.",
-    "en": "Control of electrostatic properties."
+    "pl": "Materiały o kontrolowanej rezystywności jako cel.",
+    "en": "Targeting controlled electrical resistivity."
    },
    "target_properties": {
-    "pl": "rezystywność powierzchniowa",
-    "en": "surface resistivity"
+    "pl": "rezystywność, stabilność, mechanika",
+    "en": "resistivity, stability, mechanics"
    },
    "intended_applications": {
-    "pl": "zastosowania elektroniczne po walidacji",
-    "en": "electronics applications after validation"
+    "pl": "Przyrządy do elektroniki po walidacji",
+    "en": "Electronics fixtures after qualification"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/esd.webp"
+   "image": "/assets/img/materials/esd.webp",
+   "category": "functional",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "epoxy",
@@ -317,23 +369,27 @@
    "featured": false,
    "texture": "smooth",
    "description": {
-    "pl": "Fotopolimery i układy hybrydowe na bazie chemii epoksydowej.",
-    "en": "Photopolymers and hybrid systems based on epoxy chemistry."
+    "pl": "Fotopolimery epoksydowe i układy hybrydowe.",
+    "en": "Epoxy photopolymers and hybrid systems."
    },
    "target_properties": {
-    "pl": "skurcz, przyczepność, odporność chemiczna",
-    "en": "shrinkage, adhesion, chemical resistance"
+    "pl": "konwersja, Tg, chemoodporność",
+    "en": "conversion, Tg, chemical resistance"
    },
    "intended_applications": {
-    "pl": "materiały funkcjonalne",
-    "en": "functional materials"
+    "pl": "Próbki techniczne i chemoodporne",
+    "en": "Engineering and chemical-resistance coupons"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/epoxy.webp"
+   "image": "/assets/img/materials/epoxy.webp",
+   "category": "special",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   },
   {
    "slug": "economy",
@@ -341,23 +397,68 @@
    "featured": false,
    "texture": "smooth",
    "description": {
-    "pl": "Optymalizacja kosztu materiału przy zachowaniu wymaganych właściwości.",
-    "en": "Optimising material cost while keeping the required properties."
+    "pl": "Materiał projektowany pod koszt i powtarzalność.",
+    "en": "Material targeting cost efficiency and repeatability."
    },
    "target_properties": {
-    "pl": "stosunek właściwości do kosztu",
-    "en": "property-to-cost ratio"
+    "pl": "koszt, powtarzalność, skurcz",
+    "en": "cost, repeatability, shrinkage"
    },
    "intended_applications": {
-    "pl": "prototypowanie i użytkowanie ogólne",
-    "en": "prototyping and general use"
+    "pl": "Prototypy i serie testowe",
+    "en": "Prototypes and test batches"
    },
-   "status": "planned",
+   "status": "in_development",
    "compatibility_status": "unverified",
    "evidence_links": [],
    "last_review": "2026-12-01",
    "publication_approved": true,
-   "image": "/assets/img/materials/economy.webp"
+   "image": "/assets/img/materials/economy.webp",
+   "category": "general",
+   "verified_specifications": null,
+   "tds_url": null,
+   "sds_url": null
   }
- ]
+ ],
+ "categories": {
+  "general": {
+   "pl": "Ogólne",
+   "en": "General"
+  },
+  "mechanical": {
+   "pl": "Mechaniczne",
+   "en": "Mechanical"
+  },
+  "composite": {
+   "pl": "Kompozytowe",
+   "en": "Composite"
+  },
+  "functional": {
+   "pl": "Funkcjonalne",
+   "en": "Functional"
+  },
+  "special": {
+   "pl": "Specjalne",
+   "en": "Special"
+  }
+ },
+ "research_programmes": [
+  {
+   "name": "PHENOL",
+   "status": "research_concept",
+   "pl": "Materiały fenolowe i hybrydowe, potencjalne właściwości cieplne i tribologiczne.",
+   "en": "Phenolic and hybrid materials for potential thermal and tribological properties."
+  },
+  {
+   "name": "GEO",
+   "status": "research_concept",
+   "pl": "Hybrydy mineralno-polimerowe i koncepcje geopolimerowe.",
+   "en": "Mineral-polymer hybrids and geopolymer concepts."
+  }
+ ],
+ "disclaimer": {
+  "pl": "Kierunki badań, nie produkty dostępne w sprzedaży. Brak opublikowanych wyników i potwierdzonej kompatybilności.",
+  "en": "Research directions, not commercially available products. No released test results or confirmed compatibility."
+ },
+ "as_of": "2026-12-01"
 }

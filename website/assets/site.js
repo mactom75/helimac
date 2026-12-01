@@ -45,3 +45,16 @@
     window.location.href = href;
   });
 })();
+
+// Catalogue filter (progressive enhancement: without JS all cards are visible)
+(function () {
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var cards = document.querySelectorAll('#mat-grid .mat');
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter');
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      cards.forEach(function (card) { card.hidden = !(f === 'all' || card.getAttribute('data-cat') === f); });
+    });
+  });
+})();

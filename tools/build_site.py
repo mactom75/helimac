@@ -123,11 +123,13 @@ def texture_svg(kind):
 
 
 # ---------------------------------------------------------------- content
-NAV = [("technologia", "technology", T("Technologia", "Technology")),
+NAV = [("przelom", "breakthrough", T("Przełom", "Breakthrough")),
+       ("technologia", "technology", T("Technologia", "Technology")),
        ("materialy", "materials", T("Materiały", "Materials")),
        ("zastosowania", "applications", T("Zastosowania", "Applications")),
        ("badania", "research", T("R&D", "R&D")),
        ("roadmapa", "roadmap", T("Roadmapa", "Roadmap")),
+       ("faq", "faq", T("FAQ", "FAQ")),
        ("dokumentacja", "docs", T("Dokumentacja", "Docs")),
        ("kontakt", "contact", T("Kontakt", "Contact"))]
 
@@ -213,10 +215,10 @@ def page(lang, kind):
     other = "en" if lang == "pl" else "pl"
     path = {"home": {"pl": "/", "en": "/en/"}, "materials": {"pl": "/materials/", "en": "/en/materials/"}, "project": PROJECT_URL}[kind]
     url = SITE + path[lang]
-    title = L(T("HELIMAC MATERIALS | Zaawansowane fotopolimery i kompozyty do druku 3D",
-                "HELIMAC MATERIALS | Advanced photopolymers and composites for 3D printing"))
-    desc = L(T("Polska inicjatywa badawczo-rozwojowa: wysokolepkie fotopolimery utwardzane światłem UV, kompozyty i technologia LMS. Projekt w fazie badań.",
-               "Polish R&D initiative: high-viscosity UV-curable photopolymers, composites and LMS technology. Early-stage research."))
+    title = L(T("HELIMAC MATERIALS | Wysokolepkie żywice i kompozyty do druku LMS",
+                "HELIMAC MATERIALS | High-viscosity photopolymers for LMS 3D printing"))
+    desc = L(T("Rozwijamy fotopolimery funkcjonalne i kompozyty dla nowej generacji druku 3D. Poznaj technologię LMS, kierunki badań i planowane materiały.",
+               "Explore membrane-based 3D printing, functional photopolymers and composite materials in development by HELIMAC MATERIALS."))
     if kind == "home":
         title = L(T("HELIMAC | Projekt pojazdu i Materials – druk 3D", "HELIMAC | Vehicle project and Materials – 3D printing"))
         desc = L(T("HELIMAC z Bydgoszczy: otwarty projekt jednoosobowego pojazdu latającego oraz HELIMAC MATERIALS: badania nad wysokolepkimi fotopolimerami utwardzanymi UV i kompozytami do druku 3D, technologia LMS.",
@@ -248,7 +250,7 @@ def page(lang, kind):
     gnav.append((MAT + "#" + A("kontakt"), T("Kontakt", "Contact"), False))
     CUR = ' aria-current="page"'
     nav_items = "".join(f'<li><a href="{h}"{CUR if cur else ""}>{e(L(lbl))}</a></li>' for h, lbl, cur in gnav)
-    subnav = "".join(f'<li><a href="#{(pl if lang=="pl" else en)}">{e(L(lbl))}</a></li>' for pl, en, lbl in NAV)
+    subnav = "".join(f'<li><a href="#{(pl if lang=="pl" else en)}">{e(L(lbl))}</a></li>' for pl, en, lbl in NAV if pl != "dokumentacja")
     lang_switch = (f'<span aria-current="true" lang="{lang}">{lang.upper()}</span>'
                    f'<a href="{path[other]}" hreflang="{other}" lang="{other}">{other.upper()}</a>')
 
@@ -338,114 +340,185 @@ def page(lang, kind):
         {"@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "HELIMAC MATERIALS",
          "inLanguage": ["pl", "en"], "publisher": {"@id": SITE + "/#org"}}]}, ensure_ascii=False)
 
+    # ---------------- Materials page (content: owner package 1 Dec 2026, verified figures) ----------------
+    cats = DATA["categories"]
+    def mat_card2(m):
+        return f"""<article class="card mat" data-cat="{m['category']}"><img class="mat-img" src="{m['image']}" width="640" height="480" loading="lazy" alt="">
+<div class="body"><p class="mat-cat">{e(cats[m['category']][lang])}</p><h3>{e(m['family'])}</h3><p>{e(L(m['description']))}</p>
+<dl><dt>{L(T('Potencjalne zastosowania','Potential applications'))}</dt><dd>{e(L(m['intended_applications']))}</dd>
+<dt>{L(T('Badane parametry','Parameters under study'))}</dt><dd>{e(L(m['target_properties']))}</dd>
+<dt>{L(T('Specyfikacja','Specification'))}</dt><dd>{L(T('Po walidacji','After validation'))}</dd></dl>
+<div class="mat-foot"><span class="status">{e(st[m['status']][lang])}</span><a class="mat-cta" href="#{A('kontakt')}">{L(T('Zgłoś zainteresowanie','Register interest'))}</a></div></div></article>"""
+    cards_all = "".join(mat_card2(m) for m in DATA["families"] if m["publication_approved"])
+    counts = {}
+    for m in DATA["families"]:
+        counts[m["category"]] = counts.get(m["category"], 0) + 1
+    chips = f'<button type="button" class="chip" aria-pressed="true" data-filter="all">{L(T("Wszystkie","All"))} <span>{len(DATA["families"])}</span></button>' + "".join(
+        f'<button type="button" class="chip" aria-pressed="false" data-filter="{k}">{e(v[lang])} <span>{counts.get(k, 0)}</span></button>' for k, v in cats.items())
+    progs = "".join(f'<li><strong>{e(p["name"])}</strong> – {e(p[lang])}</li>' for p in DATA["research_programmes"])
+
+    decl = [("≤ 300 000 cP", T("deklarowana maksymalna lepkość materiału", "declared maximum material viscosity")),
+            ("50 µm", T("deklarowane ustawienie wysokości warstwy", "declared layer height setting")),
+            (L(T("od 999 USD", "from $999")), T("zapowiedziana cena przedsprzedażowa wersji monochromatycznej (MSRP 1 999 USD)", "announced pre-order price of the monochrome version (MSRP $1,999)"))]
+    decl_html = "".join(f'<div class="decl-item"><span class="decl-val">{v}</span><span class="decl-lbl">{e(L(t))}</span></div>' for v, t in decl)
+
+    ICON = {
+        "home": '<path d="M4 12 L16 3 L28 12 V28 H4Z M12 28 V18 H20 V28"/>',
+        "maker": '<path d="M6 26 L18 14 M16 6 a6 6 0 1 0 10 10 l-4 -4 l2 -2 l-4 -4 l-2 2Z"/>',
+        "sme": '<path d="M3 28 V14 L11 18 V14 L19 18 V8 H27 V28Z M8 23 H11 M15 23 H18 M22 23 H25"/>',
+        "lab": '<path d="M12 4 H20 M13 4 V13 L5 26 a2 2 0 0 0 2 3 H25 a2 2 0 0 0 2 -3 L19 13 V4 M9 20 H23"/>',
+    }
+    groups = [("home", T("Domowa pracownia", "Home studio"), T("Spersonalizowane, niekrytyczne części zamienne, osłony, uchwyty, organizery, modele i akcesoria.", "Custom non-safety-critical replacement parts, covers, holders, organisers, models and accessories.")),
+              ("maker", T("Warsztat majsterkowicza", "Maker workshop"), T("Przyrządy montażowe, adaptery, jigi, prototypy obudów, elementy odporne na zużycie – po walidacji.", "Assembly fixtures, adapters, jigs, housing prototypes, wear-resistant parts – after validation.")),
+              ("sme", T("Mała i średnia firma", "Small and medium business"), T("Krótkie serie, dostosowane oprzyrządowanie, osłony i komponenty, szybkie iteracje, produkcja na żądanie.", "Short runs, custom tooling, covers and components, fast iterations, on-demand production.")),
+              ("lab", T("Laboratorium, edukacja, startup", "Lab, education, start-up"), T("Badania kompozytów, projektowanie materiałów, weryfikacja koncepcji, demonstratory.", "Composite research, material design, proof of concept, demonstrators."))]
+    groups_html = "".join(f'<article class="card ug"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">{ICON[k]}</svg><h3>{e(L(h))}</h3><p>{e(L(p))}</p></article>' for k, h, p in groups)
+
+    tech4 = [("FDM / FFF", T("Wytłaczanie stopionego termoplastu", "Extruding molten thermoplastic"), T("dostępność, różne termoplasty, funkcjonalność", "availability, many thermoplastics, functionality"), T("widoczne warstwy, kierunkowość właściwości", "visible layers, directional properties")),
+             ("SLA", T("Selektywne skanowanie żywicy światłem", "Selective light scanning of resin"), T("precyzja, gładkość", "precision, smooth surfaces"), T("zależność od reologii i układu podawania", "depends on rheology and resin supply")),
+             ("DLP / LCD (MSLA)", T("Naświetlanie warstwy projekcją lub maską", "Exposing a layer by projection or mask"), T("detale, naświetlanie wielu elementów naraz", "detail, exposing many parts at once")
+              , T("zwykle wymaga żywicy, która łatwo się rozpływa", "usually needs a resin that flows easily")),
+             ("LMS", T("Aktywny transfer warstwy folią + naświetlanie", "Active layer transfer by film + exposure"), T("perspektywa szerszego zakresu lepkości i kompozytów", "prospect of a wider viscosity range and composites"), T("młody ekosystem; materiał, profil i kompatybilność wymagają walidacji", "young ecosystem; material, profile and compatibility need validation"))]
+    rows4 = "".join(f'<tr{HL if n == "LMS" else ""}><th scope="row">{n}</th><td>{e(L(a))}</td><td>{e(L(b))}</td><td>{e(L(c))}</td></tr>' for n, a, b, c in tech4)
+
+    road2 = [T("Analiza i dobór materiałów", "Formulation exploration"), T("Próbki laboratoryjne", "Laboratory screening"), T("Walidacja na urządzeniu", "Printer validation"),
+             T("Powtarzalność partii i dokumentacja", "Repeatability and technical documentation"), T("Pilotaż rynkowy", "Pilot batches"), T("Sprzedaż po spełnieniu wymagań", "Commercial release subject to qualification")]
+    road2_html = "".join(f'<li{NOW if i == 0 else ""}><span class="stage">{L(T("Etap","Stage"))} {i+1}{(" – " + L(T("teraz","now"))) if i == 0 else ""}</span>{e(L(r))}</li>' for i, r in enumerate(road2))
+
+    faq = [(T("Czy LMS jest tym samym co SLA?", "Is LMS the same as SLA?"), T("LMS to proces stereolitografii (fotopolimeryzacji) z aktywnym podawaniem warstw. Nie wszystkie systemy SLA używają transportu żywicy folią.", "LMS is a form of stereolithography (photopolymerisation) with active layer delivery. Not all SLA processes use film-based resin transport.")),
+           (T("Czy wysoka lepkość automatycznie oznacza większą wytrzymałość?", "Does higher viscosity mean higher strength?"), T("Nie. Wpływają na nią chemia sieci polimerowej, dyspersja napełniaczy, stopień utwardzenia, geometria i proces.", "No. Polymer network chemistry, filler dispersion, degree of cure, geometry and processing govern performance.")),
+           (T("Czy żywice HELIMAC są już dostępne?", "Can I buy HELIMAC materials today?"), T("Nie. Katalog przedstawia kierunki rozwoju. Nie prowadzimy sprzedaży przed walidacją i przygotowaniem dokumentacji.", "No. The catalogue describes research directions, not available products. Nothing is sold before validation and documentation.")),
+           (T("Czy zadziałają w każdej drukarce LMS?", "Will they work in every LMS printer?"), T("Nie jest to potwierdzone. Zbadamy kompatybilność sprzętową, chemiczną i materiałową, profile druku oraz ograniczenia kartridży.", "Not established. Hardware, chemical and material compatibility, print profiles and cartridge limitations must be validated.")),
+           (T("Czy będzie można drukować w kolorze?", "Will colour printing be possible?"), T("Niektóre zapowiadane systemy nanoszą kolor podczas druku. Wymaga to zgodności materiału z tuszem i procesem. Nie obiecujemy koloru we wszystkich żywicach.", "Some announced systems apply colour during printing. This requires a resin compatible with the ink and process. We do not promise colour in all resins.")),
+           (T("Czy wydruk wymaga mycia i doświetlania UV?", "Is post-curing required?"), T("Zwykle tak; metody i parametry zależą od materiału. Niektóre formulacje mogą wymagać dodatkowego utwardzania termicznego.", "Typically yes; methods depend on the material. Some formulations may require additional thermal post-curing.")),
+           (T("Czy można otrzymać próbki?", "Can I test the materials?"), T("Planujemy pilotaż po udanych próbach. Już teraz można zgłosić zainteresowanie.", "A pilot is planned after successful validation. You can register interest now.")),
+           (T("Czy to materiały bezpieczne do domu?", "Is resin printing safe at home?"), T("Nieutwardzone fotopolimery wymagają ochrony, wentylacji, prawidłowej utylizacji i przestrzegania karty charakterystyki (SDS). Wydruków nie należy traktować jako dopuszczonych do kontaktu z żywnością, medycyny, lotnictwa ani zastosowań bezpieczeństwa bez kwalifikacji.", "Uncured photopolymers require protection, ventilation, proper waste handling and compliance with the safety data sheet. Do not assume food-contact, medical, aviation or safety-critical suitability without qualification."))]
+    faq_html = "".join(f'<details class="faq-item"><summary>{e(L(q))}</summary><p>{e(L(a))}</p></details>' for q, a in faq)
+    faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": L(q), "acceptedAnswer": {"@type": "Answer", "text": L(a)}} for q, a in faq]}, ensure_ascii=False)
+
     materials_html = f"""<nav class="subnav" aria-label="{L(T('Sekcje HELIMAC MATERIALS','HELIMAC MATERIALS sections'))}"><div class="wrap"><ul>{subnav}</ul></div></nav>
-<!-- 01 Hero -->
+<script type="application/ld+json">{faq_ld}</script>
+<!-- Hero -->
 <section class="hero hero-grid-bg"><div class="wrap">
  <div class="hero-solo">
-  <p class="kicker">Advanced Photopolymers &amp; Composites</p>
-  <h1>{L(T('Materiały, które poszerzają możliwości druku 3D.','Materials that expand the possibilities of 3D printing.'))}</h1>
-  <p class="lead">{L(T('HELIMAC MATERIALS to polska inicjatywa badawczo-rozwojowa poświęcona zaawansowanym fotopolimerom i kompozytom. Badamy potencjał wysokolepkich formulacji, nowych matryc polimerowych oraz dodatków funkcjonalnych dla nowej generacji druku 3D. Naszym celem jest przejście od drukowania modeli do wytwarzania materiałów dopasowanych do rzeczywistych zastosowań inżynierskich.','HELIMAC MATERIALS is a Polish research and development initiative focused on advanced photopolymers and composites. We explore high-viscosity formulations, new polymer matrices and functional additives for next-generation 3D printing. Our goal is to move beyond visual prototypes towards materials engineered for real-world applications.'))}</p>
+  <p class="kicker">HELIMAC MATERIALS – Advanced Photopolymers &amp; Composites</p>
+  <h1>{L(T('Druk 3D wkracza w erę materiałów funkcjonalnych.','3D printing enters the age of functional materials.'))}</h1>
+  <p class="lead">{L(T('Rozwijamy wysokolepkie fotopolimery i kompozyty z myślą o nowej generacji druku 3D. Chcemy, by materiały techniczne stały się dostępne nie tylko dla wielkiego przemysłu, lecz także dla konstruktorów, małych firm, pracowni i twórców.','We develop high-viscosity photopolymers and composites for the emerging generation of 3D printing. Our ambition is to make engineering materials accessible to workshops, makers, small businesses and research teams – not just large industrial facilities.'))}</p>
   <div class="cta-row">
-   <a class="btn btn-primary" href="#{A('technologia')}">{L(T('Poznaj technologię','Explore the technology'))}</a>
-   <a class="btn" href="#{A('kontakt')}">{L(T('Dołącz do listy zainteresowanych','Join the interest list'))}</a>
+   <a class="btn btn-primary" href="#{A('technologia')}">{L(T('Poznaj technologię LMS','Explore LMS'))}</a>
+   <a class="btn" href="#{A('materialy')}">{L(T('Zobacz rozwijane materiały','Discover materials in development'))}</a>
+   <a class="btn btn-quiet" href="#{A('kontakt')}">{L(T('Dołącz do społeczności','Join the community'))}</a>
   </div>
-  <p class="badge">{L(T('Badania i rozwój – projekt w toku','Research and development – work in progress'))}</p>
  </div>
-
  <figure class="hero-samples"><img src="/assets/img/materials/samples-1800.webp" srcset="/assets/img/materials/samples-900.webp 900w, /assets/img/materials/samples-1800.webp 1800w" sizes="(min-width: 1240px) 1140px, 100vw" width="1800" height="560" alt="{L(T('Wizualizacja 3D: rząd próbek schodkowych z różnymi wykończeniami powierzchni','3D visualisation: a row of stepped samples with different surface finishes'))}">
   <figcaption>{L(T('Wizualizacja koncepcyjna 3D, nie zdjęcie produktów','Conceptual 3D visualisation, not a product photo'))}</figcaption></figure>
-</div></section>
-
-<!-- 02 Why -->
-<section class="light" aria-labelledby="why-h"><div class="wrap">
- <p class="kicker"><b>02</b>{L(T('Dlaczego nowe materiały?','Why new materials?'))}</p>
- <h2 id="why-h">{L(T('Proces wyznacza granice materiału. Nowy proces je przesuwa.','The process sets the limits of the material. A new process moves them.'))}</h2>
- <p class="lead">{L(T('Klasyczne żywice do druku 3D muszą spełniać wymagania procesu, w tym samodzielnie rozprowadzać się podczas tworzenia kolejnych warstw. Technologie z aktywnym dostarczaniem materiału mogą poszerzyć dopuszczalny zakres lepkości. Otwiera to nowe kierunki pracy nad składem fotopolimerów, kompozytami i właściwościami użytkowymi.','Conventional 3D printing resins must meet process requirements, including levelling on their own as each new layer is formed. Technologies with active material delivery can widen the acceptable viscosity range. This opens new directions for photopolymer formulation, composites and functional properties.'))}</p>
- <p class="callout">{L(T('Sama większa lepkość nie oznacza automatycznie większej wytrzymałości. Tę trzeba zmierzyć.','Higher viscosity alone does not mean higher strength. Strength has to be measured.'))}</p>
- <div class="grid g3">
-  <div class="card"><span class="num">A</span><h3>{L(T('Matryce polimerowe','Polymer matrices'))}</h3><p>{L(T('Zależność między strukturą polimeru a wytrzymałością, odkształceniem i zachowaniem termicznym.','How polymer structure relates to strength, deformation and thermal behaviour.'))}</p></div>
-  <div class="card"><span class="num">B</span><h3>{L(T('Wypełniacze i dodatki funkcjonalne','Fillers and functional additives'))}</h3><p>{L(T('Poszukiwanie odpowiednich włókien, cząstek i modyfikatorów właściwości.','Finding suitable fibres, particles and property modifiers.'))}</p></div>
-  <div class="card"><span class="num">C</span><h3>{L(T('Walidacja procesu','Process validation'))}</h3><p>{L(T('Fotopolimeryzacja, reologia, stabilność, jakość wydruku i właściwości po obróbce końcowej.','Photopolymerisation, rheology, stability, print quality and post-processed properties.'))}</p></div>
+ <div class="decl" aria-label="{L(T('Deklaracje producenta zapowiadanej platformy LMS','Manufacturer declarations for an announced LMS platform'))}">
+  <div class="decl-row">{decl_html}</div>
+  <p class="decl-note">{L(T('Deklaracje producenta zapowiadanej platformy LMS, stan na 1.12.2026','Manufacturer declarations for an announced LMS platform, as of 1 Dec 2026'))}<sup><a href="#{L(T('zr-1','src-1'))}">[1]</a></sup>. {L(T('To nie są wyniki HELIMAC i mogą ulec zmianie. Kompatybilność materiałów HELIMAC będzie weryfikowana eksperymentalnie.','These are not HELIMAC results and may change. Compatibility of HELIMAC materials will be verified experimentally.'))}</p>
  </div>
 </div></section>
 
-<!-- 03 LMS -->
+<!-- Breakthrough -->
+<section class="light" id="{A('przelom')}" aria-labelledby="br-h"><div class="wrap">
+ <p class="kicker">{L(T('Dlaczego LMS jest przełomem?','Why is LMS a breakthrough?'))}</p>
+ <h2 id="br-h">{L(T('Technologia klasy przemysłowej w zasięgu znacznie większej liczby użytkowników.','Industrial-class technology within reach of far more users.'))}</h2>
+ <div class="two-col">
+  <div>
+   <p>{L(T('Druk 3D jest obecny w domach i firmach od lat. Drukarki FDM oraz żywiczne umożliwiły szybkie tworzenie modeli, prototypów i części użytkowych. Jednak wiele klasycznych procesów żywicznych wymaga materiałów, które łatwo rozpływają się między warstwami. To ogranicza swobodę formulacji – szczególnie gdy chcemy użyć bardzo lepkich oligomerów, dużego udziału napełniaczy lub specyficznych kompozytów.','3D printing has been in homes and businesses for years. FDM and resin printers made models, prototypes and functional parts quick to produce. Yet many conventional resin processes need materials that flow easily between layers. That limits formulation freedom – especially for very viscous oligomers, high filler loadings or specific composites.'))}</p>
+   <p>{L(T('Przemysł opracował już metody przetwarzania takich materiałów, m.in. VLM i Hot Lithography. Zmianą jest pojawianie się zapowiedzi urządzeń w cenach zbliżonych do zaawansowanego sprzętu desktopowego. Jeśli te zapowiedzi się spełnią, dostęp do technicznych fotopolimerów wyraźnie się poszerzy.','Industry has already developed ways to process such materials, including VLM and Hot Lithography. What is changing is that devices are being announced at prices close to advanced desktop equipment. If those announcements are fulfilled, access to engineering photopolymers will widen considerably.'))}</p>
+  </div>
+  <div class="access" aria-label="{L(T('Bariera wejścia','Barrier to entry'))}">
+   <div class="access-col"><p class="access-k">{L(T('Dotąd','Until now'))}</p><p class="access-v">{L(T('Instalacje przemysłowe','Industrial installations'))}</p><p>{L(T('Wysokolepkie fotopolimery przetwarzane w systemach przemysłowych (np. VLM, Hot Lithography).','High-viscosity photopolymers processed on industrial systems (e.g. VLM, Hot Lithography).'))}</p></div>
+   <div class="access-arrow" aria-hidden="true"></div>
+   <div class="access-col hot"><p class="access-k">{L(T('Zapowiedzi 2026','Announced in 2026'))}</p><p class="access-v">{L(T('od 999 do 2 299 USD','$999 to $2,299'))}</p><p>{L(T('Zapowiadane urządzenia LMS: cena przedsprzedażowa wersji monochromatycznej i MSRP wersji kolorowej','Announced LMS devices: pre-order price of the monochrome version and MSRP of the colour version'))}<sup><a href="#{L(T('zr-1','src-1'))}">[1]</a></sup>.</p></div>
+   <p class="access-note">{L(T('Różne urządzenia, zakresy i wyposażenie – to nie jest porównanie 1:1 ani wyliczenie oszczędności.','Different devices, scope and equipment – not a like-for-like comparison or a calculated saving.'))}</p>
+  </div>
+ </div>
+ <p class="callout big">{L(T('Nie tylko jaki kształt możemy wykonać, ale jakie właściwości będzie miał gotowy przedmiot.','Not just what shape we can make, but what properties the finished part will have.'))}</p>
+
+ <h3 id="{A('zastosowania')}" class="sub-h">{L(T('Cztery nowe grupy użytkowników','Four new groups of users'))}</h3>
+ <div class="grid ug-grid">{groups_html}</div>
+ <p class="note">{L(T('Wszystkie przykłady to potencjalne zastosowania. Części narażone na obciążenia, temperaturę, kontakt z żywnością, prądem lub skórą wymagają osobnej walidacji. „Domowa pracownia” oznacza wydzielone, wentylowane miejsce z właściwym postępowaniem z chemikaliami – nie stół w kuchni.','All examples are potential applications. Parts exposed to load, heat, food, electricity or skin contact require separate validation. A home studio means a dedicated, ventilated space with proper chemical handling – not the kitchen table.'))}</p>
+
+ <h3 class="sub-h">{L(T('Dlaczego zmienia się ekonomia?','Why the economics change'))}</h3>
+ <p>{L(T('Kiedy jednostkową część można wytworzyć cyfrowo, nie zawsze trzeba zamawiać kosztowną formę lub wykrojnik. Przy małych seriach i wariantach na zamówienie może to obniżyć czas i koszt wejścia. Druk nie zastępuje jednak formowania wtryskowego w każdym zastosowaniu, zwłaszcza w produkcji masowej.','When a single part can be made digitally, an expensive mould or die is not always needed. For short runs and custom variants this can cut lead time and entry cost. It does not replace injection moulding everywhere, especially in mass production.'))}</p>
+</div></section>
+
+<!-- Technology -->
 <section id="{A('technologia')}" aria-labelledby="lms-h"><div class="wrap">
- <p class="kicker"><b>03</b>{L(T('Technologia','Technology'))}</p>
+ <p class="kicker">{L(T('Technologia','Technology'))}</p>
  <h2 id="lms-h">{L(T('Czym jest LMS?','What is LMS?'))}</h2>
  <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której przezroczysta folia (membrana) tworzy zamkniętą, obracającą się pętlę. Na górze pętli nakładana jest cienka warstwa żywicy, folia przenosi ją w dół i układa na wydruku, a laser umieszczony wewnątrz pętli naświetla ją od góry przez folię. Stół przesuwa się w poziomie razem z folią, a folia wraca na górę po kolejną warstwę. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which a transparent film (membrane) forms a closed, rotating loop. A thin resin layer is applied at the top of the loop, the film carries it down and lays it onto the part, and a laser inside the loop cures it from above through the film. The table moves sideways together with the film, and the film returns to the top for the next layer. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
  <div class="diagram lms"><figure class="lms-fig">{lms_svg}</figure><ol class="lms-steps">{steps_html}</ol></div>
- <p class="note">{L(T('Schemat poglądowy zasady działania, nie rysunek techniczny konkretnego urządzenia.','Illustrative diagram of the principle, not a technical drawing of a specific machine.'))}</p>
+ <p class="note">{L(T('Schemat poglądowy zasady działania, nie rysunek techniczny konkretnego urządzenia. Po druku: oczyszczenie, suszenie i dotwardzanie zgodnie z instrukcją materiału.','Illustrative diagram of the principle, not a technical drawing of a specific machine. After printing: cleaning, drying and post-curing according to the material instructions.'))}</p>
 
- <div class="factbox"><span class="val">≤ 300&nbsp;Pa·s</span>
-  <p>{L(T('Nowa generacja systemów może pracować z materiałami o konsystencji gęstych past. Przykład referencyjny: producent jednej z platform LMS deklaruje lepkość materiału do 300 000 cP (300 Pa·s)<sup><a href="#zr-1">[1]</a></sup>. To <strong>deklarowany parametr urządzenia producenta, nie parametr HELIMAC MATERIALS</strong>. Rzeczywista drukowalność zależy m.in. od temperatury, szybkości ścinania i konstrukcji urządzenia. Lepkość to nie gęstość.','A new generation of systems can process materials with the consistency of dense pastes. Reference example: the maker of one LMS platform states a material viscosity of up to 300,000 cP (300 Pa·s)<sup><a href="#src-1">[1]</a></sup>. This is <strong>a manufacturer-declared machine parameter, not a HELIMAC MATERIALS specification</strong>. Real printability depends on temperature, shear rate and machine design, among other factors. Viscosity is not density.'))}</p></div>
+ <div class="factbox"><span class="val">300&nbsp;000&nbsp;cP<br><small>= 300 Pa·s</small></span>
+  <p>{L(T('<strong>300 000 cP = 300 000 mPa·s = 300 Pa·s.</strong> Centypuaz (cP) to jednostka lepkości dynamicznej, nie gęstości. Woda ma ok. 1 cP w temperaturze pokojowej – materiały o lepkości setek tysięcy cP mogą przypominać gęste pasty (porównanie obrazowe, zależne od temperatury i szybkości ścinania). Wysoka lepkość nie zastępuje dobrego utwardzenia, dyspersji, adhezji międzywarstwowej ani testów.','<strong>300,000 cP = 300,000 mPa·s = 300 Pa·s.</strong> The centipoise (cP) is a unit of dynamic viscosity, not density. Water is about 1 cP at room temperature – materials of hundreds of thousands of cP can resemble thick pastes (an illustrative comparison that depends on temperature and shear rate). High viscosity is no substitute for good cure, dispersion, interlayer adhesion or testing.'))}</p></div>
 
- <h3 style="margin-top:3rem">{L(T('Porównanie zasad działania','How the methods differ'))}</h3>
+ <h3 style="margin-top:3rem">{L(T('Porównanie procesów','Process comparison'))}</h3>
  <div class="table-wrap"><table>
-  <caption class="visually-hidden">{L(T('Porównanie technologii druku 3D','Comparison of 3D printing technologies'))}</caption>
-  <thead><tr><th scope="col">{L(T('Metoda','Method'))}</th><th scope="col">{L(T('Zasada','Principle'))}</th><th scope="col">{L(T('Podawanie materiału','Material supply'))}</th></tr></thead>
-  <tbody>{rows}</tbody></table></div>
- <p class="note">{L(T('Tabela objaśnia zasady, a nie ranking: każda metoda ma swoje zalety. HELIMAC MATERIALS nie jest twórcą technologii LMS i nie ma partnerstwa z żadnym producentem urządzeń.','This table explains principles, not a ranking: each method has its strengths. HELIMAC MATERIALS did not invent LMS and has no partnership with any machine manufacturer.'))}</p>
+  <caption class="visually-hidden">{L(T('Porównanie procesów druku 3D','Comparison of 3D printing processes'))}</caption>
+  <thead><tr><th scope="col">{L(T('Proces','Process'))}</th><th scope="col">{L(T('Jak powstaje warstwa','How a layer is formed'))}</th><th scope="col">{L(T('Mocne strony','Strengths'))}</th><th scope="col">{L(T('Typowe ograniczenia','Typical limitations'))}</th></tr></thead>
+  <tbody>{rows4}</tbody></table></div>
+ <p class="note">{L(T('LMS jest odmianą fotopolimeryzacji, a nie przeciwieństwem wszystkich technologii SLA. HELIMAC MATERIALS nie jest twórcą technologii LMS i nie ma partnerstwa z żadnym producentem urządzeń.','LMS is a form of photopolymerisation, not the opposite of all SLA technologies. HELIMAC MATERIALS did not invent LMS and has no partnership with any machine manufacturer.'))}</p>
  {industrial_html}
 </div></section>
 
-<!-- 04 Materials -->
+<!-- Materials -->
 <section class="light" id="{A('materialy')}" aria-labelledby="mat-h"><div class="wrap">
- <p class="kicker"><b>04</b>{L(T('Rodziny materiałów','Material families'))}</p>
- <h2 id="mat-h">{L(T('Katalog kierunków badawczych','Research directions catalogue'))}</h2>
- <p class="lead">{L(T('Nazwy robocze. Wszystkie pozycje to <strong>kierunki planowane, nie produkty dostępne</strong>. Nie podajemy parametrów, dopóki ich nie zmierzymy; status zmienia się tylko na podstawie zatwierdzonych danych.','Working names. All entries are <strong>planned research directions, not available products</strong>. We publish no properties until we have measured them; status changes only on approved data.'))}</p>
- <div class="grid g4">{featured}</div>
- <details class="more"><summary class="btn"><span class="closed">{L(T('Zobacz wszystkie kierunki badawcze','See all research directions'))}</span><span class="opened">{L(T('Zwiń','Collapse'))}</span></summary>
-  <div class="grid g4">{rest}</div>
-  <p class="note" style="margin-top:1.5rem">{L(T('Exploratory Research: w dłuższej perspektywie rozważamy również materiały mineralne i geopolimerowe oraz układy fenolowe i hybrydowe utwardzanie.','Exploratory Research: in the longer term we are also looking at mineral and geopolymer materials, phenolic systems and hybrid curing.'))}</p>
- </details>
- <p class="note" style="margin-top:1.5rem">{L(T('Obrazy kart to koncepcyjne wizualizacje 3D: ta sama próbka schodkowa z umownym wykończeniem powierzchni. Nie pokazują rzeczywistego wyglądu, koloru ani mikrostruktury materiałów.','Card images are conceptual 3D visualisations: the same stepped sample with a symbolic surface finish. They do not show the real appearance, colour or microstructure of the materials.'))}</p>
+ <p class="kicker">{L(T('Materiały','Materials'))}</p>
+ <h2 id="mat-h">{L(T('Projektujemy właściwości, nie tylko kolory.','We design properties, not just colours.'))}</h2>
+ <p class="lead">{L(T('Rozwijamy czternaście rodzin materiałów o różnych celach: sztywność, udarność, elastyczność, odporność na ścieranie, stabilność wymiarowa, odprowadzanie ciepła, właściwości elektryczne i niska masa. Każda karta ma status <strong>„W rozwoju”</strong> – bez opublikowanej specyfikacji. Po walidacji udostępnimy warunki testów oraz karty TDS, SDS i profile druku tam, gdzie będzie to możliwe.','We are investigating fourteen material families with different goals: stiffness, impact resistance, flexibility, wear resistance, dimensional stability, heat transfer, electrical properties and low weight. Every card is <strong>“In development”</strong> – with no released specification. After validation we will publish test conditions and, where possible, TDS, SDS and print profiles.'))}</p>
+ <div class="chips" role="group" aria-label="{L(T('Filtruj według kategorii','Filter by category'))}">{chips}</div>
+ <div class="grid g4" id="mat-grid">{cards_all}</div>
+ <div class="programmes"><h3>{L(T('Programy badawcze długoterminowe','Long-term research programmes'))}</h3><ul>{progs}</ul><p class="note">{L(T('Koncepcje badawcze, nie produkty gotowe do sprzedaży.','Research concepts, not finished products.'))}</p></div>
+ <p class="note">{e(L(DATA['disclaimer']))} {L(T('Obrazy kart to koncepcyjne wizualizacje 3D: ta sama próbka schodkowa z umownym wykończeniem powierzchni. Nie pokazują rzeczywistego wyglądu, koloru ani mikrostruktury materiałów.','Card images are conceptual 3D visualisations: the same stepped sample with a symbolic surface finish. They do not show the real appearance, colour or microstructure of the materials.'))}</p>
 </div></section>
 
-<!-- 05 Applications -->
-<section id="{A('zastosowania')}" aria-labelledby="app-h"><div class="wrap">
- <p class="kicker"><b>05</b>{L(T('Zastosowania','Applications'))}</p>
- <h2 id="app-h">{L(T('Od fotopolimeru do części funkcjonalnej.','From photopolymer to functional part.'))}</h2>
- <ul class="applist">{apps_html}</ul>
- <p class="note" style="margin-top:1.5rem">{L(T('To potencjalne obszary zastosowań, nie dopuszczenie materiałów do zastosowań krytycznych. Nie deklarujemy zastosowań medycznych, lotniczych, spożywczych, ciśnieniowych ani innych wymagających kwalifikacji.','These are potential areas of use, not approval for critical applications. We make no claims for medical, aerospace, food-contact, pressure or other qualified applications.'))}</p>
-</div></section>
-
-<!-- 06 R&D -->
-<section class="light" id="{A('badania')}" aria-labelledby="rd-h"><div class="wrap">
- <p class="kicker"><b>06</b>{L(T('R&D i metodologia','R&D and methodology'))}</p>
- <h2 id="rd-h">{L(T('Najpierw pomiar, potem specyfikacja.','Measure first, specify later.'))}</h2>
- <p class="lead">{L(T('Nie zaczynamy od deklarowania parametrów. Zaczynamy od pytań badawczych, projektowania eksperymentów i pomiarów. Rozwijamy metody oceny reologii, kinetyki utwardzania, stabilności formulacji, mechaniki i powtarzalności procesu, aby każda przyszła specyfikacja wynikała z danych.','We do not start by declaring properties. We start with research questions, experiment design and measurement. We are developing methods to assess rheology, curing kinetics, formulation stability, mechanics and process repeatability, so that every future specification follows from data.'))}</p>
+<!-- R&D -->
+<section id="{A('badania')}" aria-labelledby="rd-h"><div class="wrap">
+ <p class="kicker">{L(T('R&D','R&D'))}</p>
+ <h2 id="rd-h">{L(T('Od hipotezy do danych.','From hypothesis to data.'))}</h2>
+ <p class="lead">{L(T('Badamy reologię (lepkość, tiksotropię, rozrzedzanie ścinaniem), fotoutwardzanie, dyspersję napełniaczy, skurcz, stabilność wymiarową i właściwości mechaniczne po wydruku. Nie publikujemy niezmierzonych wartości jako specyfikacji. Docelowo dla każdej formulacji chcemy udostępniać wyniki z określonych warunków prób.','Our work investigates rheology (viscosity, thixotropy, shear-thinning), photocuring, filler dispersion, shrinkage, dimensional stability and post-print mechanical properties. We do not publish unmeasured values as specifications. For every formulation we aim to publish results under defined test conditions.'))}</p>
  <ol class="process">{proc_html}</ol>
  <div class="grid g3" style="margin-top:2.5rem">
   <div class="card"><h3>{L(T('Dziennik badań','Research log'))}</h3><p>{L(T('Publiczne wpisy: data, cel, metoda, wyniki, liczba próbek, ograniczenia i następny krok. Pierwsze wpisy pojawią się po rozpoczęciu prób.','Public entries: date, goal, method, results, number of samples, limitations and next step. First entries will appear once testing begins.'))}</p></div>
-  <div class="card"><h3>{L(T('Przeglądy technologii','Technology reviews'))}</h3><p>{L(T('Cykliczne omówienia literatury i nowych metod wytwarzania przyrostowego.','Regular reviews of literature and new additive manufacturing methods.'))}</p></div>
   <div class="card"><h3>{L(T('Wynik, źródło czy hipoteza?','Result, source or hypothesis?'))}</h3><p>{L(T('Każdy wpis wyraźnie rozróżnia nasz pomiar, dane z literatury i założenie do sprawdzenia.','Every entry clearly separates our own measurement, literature data and assumptions to be tested.'))}</p></div>
+  <div class="card"><h3>{L(T('Liczby z kontekstem','Numbers with context'))}</h3><p>{L(T('Każda liczba z datą i źródłem: deklaracja producenta albo wynik własnych badań z metodą i wersją materiału.','Every number with a date and source: a manufacturer declaration or our own result with method and material version.'))}</p></div>
  </div>
 </div></section>
 
-<!-- 07 Roadmap -->
-<section class="light light-2" id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
- <p class="kicker"><b>07</b>{L(T('Roadmapa','Roadmap'))}</p>
+<!-- Roadmap -->
+<section class="light" id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
+ <p class="kicker">{L(T('Roadmapa','Roadmap'))}</p>
  <h2 id="rm-h">{L(T('Etapy rozwoju','Development stages'))}</h2>
- <p class="lead">{L(T('Kolejność prac, nie gwarantowane daty.','The order of work, not guaranteed dates.'))}</p>
- <ol class="roadmap">{road_html}</ol>
+ <p class="lead">{L(T('Kolejność prac, nie gwarantowane daty. Harmonogram zależy od dostępności urządzeń, surowców i wyników.','The order of work, not guaranteed dates. Timing depends on hardware availability, raw materials and results.'))}</p>
+ <ol class="roadmap">{road2_html}</ol>
+</div></section>
+
+<!-- FAQ -->
+<section class="light light-2" id="faq" aria-labelledby="faq-h"><div class="wrap">
+ <p class="kicker">FAQ</p>
+ <h2 id="faq-h">{L(T('Najczęstsze pytania','Frequently asked questions'))}</h2>
+ <div class="faq">{faq_html}</div>
 </div></section>
 
 <!-- Docs -->
 <section id="{A('dokumentacja')}" aria-labelledby="doc-h"><div class="wrap">
- <p class="kicker"><b>GitHub</b>{L(T('Dokumentacja','Documentation'))}</p>
+ <p class="kicker">GitHub</p>
  <h2 id="doc-h">{L(T('Otwarta dokumentacja badań','Open research documentation'))}</h2>
  <p class="lead">{L(T('Opis technologii, metod i statusu prac publikujemy na GitHubie. Receptury i dane wewnętrzne nie są publikowane.','We document technology, methods and project status publicly on GitHub. Formulations and internal data are not published.'))}</p>
  <ul class="doclinks">{docs_html}</ul>
  {gh_btn}
 </div></section>
 
-<!-- 08 Contact -->
+<!-- Contact -->
 <section id="{A('kontakt')}" aria-labelledby="ct-h"><div class="wrap contact-grid">
  <div>
-  <p class="kicker"><b>08</b>{L(T('Kontakt i społeczność','Contact and community'))}</p>
+  <p class="kicker">{L(T('Kontakt i społeczność','Contact and community'))}</p>
   <h2 id="ct-h">{L(T('Rozwijajmy nową generację materiałów razem.','Let’s develop the next generation of materials together.'))}</h2>
-  <p class="lead">{L(T('Jeśli rozwijasz druk 3D, jesteś konstruktorem, pracujesz w laboratorium lub chcesz otrzymywać informacje o postępach — skontaktuj się z nami.','If you work in 3D printing, design parts, work in a lab or want updates on our progress — get in touch.'))}</p>
+  <p class="lead">{L(T('HELIMAC MATERIALS to inicjatywa Tomasza Maciąga z Bydgoszczy – niezależna marka materiałów do nowej generacji druku 3D. Chcemy budować społeczność użytkowników, wymieniać doświadczenia i dostarczać materiały odpowiadające rzeczywistym potrzebom twórców i firm. Zgłoś zainteresowanie współpracą badawczą lub testami.','HELIMAC MATERIALS is an independent initiative founded by Tomasz Maciąg in Bydgoszcz, Poland – a materials brand for the next generation of 3D printing. We aim to build a community around functional photopolymers and develop materials for real needs of makers and companies. Register interest in research collaboration or testing.'))}</p>
   <div class="cta-row">
    <a class="btn btn-primary" href="mailto:{EMAIL}?subject={L(T('Propozycja%20wsp%C3%B3%C5%82pracy','Collaboration%20proposal'))}%20%E2%80%93%20HELIMAC%20MATERIALS">{L(T('Zaproponuj współpracę','Propose a collaboration'))}</a>
    {gh_cta}
@@ -457,16 +530,17 @@ def page(lang, kind):
   <div class="field"><label for="f-name">{L(T('Imię','Name'))} <span class="opt">({L(T('opcjonalnie','optional'))})</span></label><input id="f-name" name="name" type="text" autocomplete="given-name"></div>
   <div class="field"><label for="f-company">{L(T('Firma','Company'))} <span class="opt">({L(T('opcjonalnie','optional'))})</span></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
   <div class="field"><label for="f-topic">{L(T('Zainteresowanie','Interest'))}</label><select id="f-topic" name="topic">
-   <option>{L(T('Materiały','Materials'))}</option><option>{L(T('Współpraca R&D','R&D collaboration'))}</option><option>{L(T('Testowanie','Testing'))}</option><option>{L(T('Informacje','Information'))}</option></select></div>
+   <option>{L(T('Testowanie materiałów','Material testing'))}</option><option>{L(T('Współpraca R&D','R&D collaboration'))}</option><option>{L(T('Materiały','Materials'))}</option><option>{L(T('Informacje','Information'))}</option></select></div>
   <div class="field"><label for="f-msg">{L(T('Wiadomość','Message'))}</label><textarea id="f-msg" name="message"></textarea></div>
   <label class="check"><input type="checkbox" name="updates" id="f-updates"> {L(T('Chcę otrzymywać informacje o postępach projektu (dobrowolnie, możesz zrezygnować w każdej chwili).','I would like to receive project updates (optional, you can opt out at any time).'))}</label>
   <p class="note" style="margin:0">{L(T('Formularz otworzy Twój program pocztowy z gotową wiadomością do '+EMAIL+'. Strona nie zapisuje ani nie wysyła danych. Twój adres i treść wiadomości wykorzystamy tylko do odpowiedzi oraz, jeśli zaznaczysz zgodę, do wysyłania informacji o postępach.','The form opens your e-mail app with a ready message to '+EMAIL+'. This website does not store or send any data. We use your address and message only to reply and, if you tick the box, to send project updates.'))}</p>
-  <button class="btn btn-primary" type="submit">{L(T('Otrzymuj aktualizacje / wyślij','Get updates / send'))}</button>
+  <button class="btn btn-primary" type="submit">{L(T('Wyślij zgłoszenie','Send')) }</button>
   <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
  </form>
 </div></section>"""
+
     sources_html = "" if kind != "materials" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
-  <li id="{L(T('zr-1','src-1'))}">{L(T('Deklarowany limit lepkości materiału – dane producenta jednej z platform LMS','Declared material viscosity limit – data published by the maker of one LMS platform'))} ({L(T('stan na','as of'))} 2026-12-01). {L(T('Punkt odniesienia, nie partnerstwo.','Reference only, not a partnership.'))}</li>
+  <li id="{L(T('zr-1','src-1'))}">{L(T('Deklaracje producenta zapowiadanej platformy LMS: maksymalna lepkość materiału do 300 000 cP oraz ceny przedsprzedażowe i MSRP (LB1: 999 / 1 999 USD; LC1: 1 299 / 2 299 USD) – strona producenta, stan na 1.12.2026; ustawienie wysokości warstwy 50 µm – artykuł producenta z 5.11.2026.','Manufacturer declarations for an announced LMS platform: maximum material viscosity up to 300,000 cP and pre-order prices and MSRP (LB1: $999 / $1,999; LC1: $1,299 / $2,299) – manufacturer website, as of 1 Dec 2026; 50 µm layer height setting – manufacturer article of 5 Nov 2026.'))} {L(T('Punkt odniesienia, nie partnerstwo ani potwierdzona kompatybilność.','Reference only, not a partnership or confirmed compatibility.'))}</li>
   <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
  </ol></div>"""
     disc_html = f""" <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>""" if kind != "project" else ""
