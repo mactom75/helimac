@@ -14,7 +14,8 @@ SITE = "https://helimac.pl"
 import os
 # Set HELIMAC_GITHUB_LIVE=1 once the public repo mactom75/helimac-materials exists.
 GITHUB_LIVE = os.environ.get("HELIMAC_GITHUB_LIVE") == "1"
-GITHUB = "https://github.com/mactom75/helimac-materials"
+GH_ORG = "helimac-pl"  # GitHub organisation - set to the real name once created
+GITHUB = f"https://github.com/{GH_ORG}/helimac-materials"
 EMAIL = "kontakt@helimac.pl"
 SOURCE_VLM = "https://supernova3d.com/production-platform/vlm-technology/"
 
@@ -187,7 +188,7 @@ def project_main(lang, L):
  <p class="badge">{L(T('Projekt w przygotowaniu','Project in preparation'))}</p>
  <p class="note" style="margin-top:1.5rem">{L(T('Dokumentację techniczną udostępnimy publicznie, gdy będzie gotowa do publikacji.','Technical documentation will be published once it is ready.'))}</p>
 </div></section>
-<section aria-labelledby="hist-h"><div class="wrap">
+<section class="light" aria-labelledby="hist-h"><div class="wrap">
  <p class="kicker"><b>2013–2015</b>{L(T('Historia','History'))}</p>
  <h2 id="hist-h">{L(T('Od HeliMac do HELIMAC','From HeliMac to HELIMAC'))}</h2>
  <p class="lead">{L(T('Nazwa łączy słowa <b>heli</b>kopter i <b>Mac</b>iąg. W latach 2013–2015 Tomasz Maciąg rozwijał HeliMac – koncepcję jednoosobowego elektrycznego pojazdu pionowego startu. Zbudował zespół, prowadził próby układów napędowych i współpracował m.in. z Wojskowymi Zakładami Lotniczymi Nr 2 w Bydgoszczy oraz Instytutem KOMEL. Projekt, finansowany głównie z prywatnych środków, nie doczekał się wtedy inwestora.','The name combines <b>heli</b>copter and <b>Mac</b>iąg. In 2013–2015 Tomasz Maciąg developed HeliMac – a concept for a single-person electric vertical take-off vehicle. He built a team, ran powertrain tests and worked with, among others, Military Aviation Works No. 2 in Bydgoszcz and the KOMEL Institute. Funded mostly from private savings, the project did not find an investor at the time.'))}</p>
@@ -339,7 +340,7 @@ def page(lang, kind):
 
     materials_html = f"""<nav class="subnav" aria-label="{L(T('Sekcje HELIMAC MATERIALS','HELIMAC MATERIALS sections'))}"><div class="wrap"><ul>{subnav}</ul></div></nav>
 <!-- 01 Hero -->
-<section class="hero"><div class="wrap">
+<section class="hero hero-grid-bg"><div class="wrap">
  <div class="hero-solo">
   <p class="kicker">Advanced Photopolymers &amp; Composites</p>
   <h1>{L(T('Materiały, które poszerzają możliwości druku 3D.','Materials that expand the possibilities of 3D printing.'))}</h1>
@@ -353,7 +354,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- 02 Why -->
-<section aria-labelledby="why-h"><div class="wrap">
+<section class="light" aria-labelledby="why-h"><div class="wrap">
  <p class="kicker"><b>02</b>{L(T('Dlaczego nowe materiały?','Why new materials?'))}</p>
  <h2 id="why-h">{L(T('Proces wyznacza granice materiału. Nowy proces je przesuwa.','The process sets the limits of the material. A new process moves them.'))}</h2>
  <p class="lead">{L(T('Klasyczne żywice do druku 3D muszą spełniać wymagania procesu, w tym samodzielnie rozprowadzać się podczas tworzenia kolejnych warstw. Technologie z aktywnym dostarczaniem materiału mogą poszerzyć dopuszczalny zakres lepkości. Otwiera to nowe kierunki pracy nad składem fotopolimerów, kompozytami i właściwościami użytkowymi.','Conventional 3D printing resins must meet process requirements, including levelling on their own as each new layer is formed. Technologies with active material delivery can widen the acceptable viscosity range. This opens new directions for photopolymer formulation, composites and functional properties.'))}</p>
@@ -386,7 +387,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- 04 Materials -->
-<section id="{A('materialy')}" aria-labelledby="mat-h"><div class="wrap">
+<section class="light" id="{A('materialy')}" aria-labelledby="mat-h"><div class="wrap">
  <p class="kicker"><b>04</b>{L(T('Rodziny materiałów','Material families'))}</p>
  <h2 id="mat-h">{L(T('Katalog kierunków badawczych','Research directions catalogue'))}</h2>
  <p class="lead">{L(T('Nazwy robocze. Wszystkie pozycje to <strong>kierunki planowane, nie produkty dostępne</strong>. Nie podajemy parametrów, dopóki ich nie zmierzymy; status zmienia się tylko na podstawie zatwierdzonych danych.','Working names. All entries are <strong>planned research directions, not available products</strong>. We publish no properties until we have measured them; status changes only on approved data.'))}</p>
@@ -407,7 +408,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- 06 R&D -->
-<section id="{A('badania')}" aria-labelledby="rd-h"><div class="wrap">
+<section class="light" id="{A('badania')}" aria-labelledby="rd-h"><div class="wrap">
  <p class="kicker"><b>06</b>{L(T('R&D i metodologia','R&D and methodology'))}</p>
  <h2 id="rd-h">{L(T('Najpierw pomiar, potem specyfikacja.','Measure first, specify later.'))}</h2>
  <p class="lead">{L(T('Nie zaczynamy od deklarowania parametrów. Zaczynamy od pytań badawczych, projektowania eksperymentów i pomiarów. Rozwijamy metody oceny reologii, kinetyki utwardzania, stabilności formulacji, mechaniki i powtarzalności procesu, aby każda przyszła specyfikacja wynikała z danych.','We do not start by declaring properties. We start with research questions, experiment design and measurement. We are developing methods to assess rheology, curing kinetics, formulation stability, mechanics and process repeatability, so that every future specification follows from data.'))}</p>
@@ -420,7 +421,7 @@ def page(lang, kind):
 </div></section>
 
 <!-- 07 Roadmap -->
-<section id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
+<section class="light light-2" id="{A('roadmapa')}" aria-labelledby="rm-h"><div class="wrap">
  <p class="kicker"><b>07</b>{L(T('Roadmapa','Roadmap'))}</p>
  <h2 id="rm-h">{L(T('Etapy rozwoju','Development stages'))}</h2>
  <p class="lead">{L(T('Kolejność prac, nie gwarantowane daty.','The order of work, not guaranteed dates.'))}</p>
