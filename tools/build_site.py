@@ -162,14 +162,14 @@ def home_main(lang, L):
   <span class="panel-credit">{L(T('Wizualizacja koncepcji HeliMac, 2013–2015','HeliMac concept visualisation, 2013–2015'))}</span>
  </a>""")
     panels.append(f"""<a class="panel panel-materials" href="{mat}">
-  <div class="panel-bg panel-svg" aria-hidden="true">{lms_loop_svg()}</div>
+  <img class="panel-bg" src="/assets/img/materials/samples-panel.webp" width="1140" height="750" alt="">
   <div class="panel-txt">
    <p class="panel-tag">Advanced Photopolymers &amp; Composites</p>
    <h2>Materials<span>{L(T('druk 3D','3D printing'))}</span></h2>
    <p>{L(T('Wysokolepkie fotopolimery utwardzane światłem UV i kompozyty do druku 3D w technologii LMS.','High-viscosity UV-curable photopolymers and composites for 3D printing with LMS technology.'))}</p>
    <span class="btn btn-primary">{enter}</span>
   </div>
-  <span class="panel-credit">{L(T('Zasada działania LMS – schemat','LMS principle – diagram'))}</span>
+  <span class="panel-credit">{L(T('Wizualizacja koncepcyjna 3D','Conceptual 3D visualisation'))}</span>
  </a>""")
     return f"""<h1 class="visually-hidden">HELIMAC</h1>
 <div class="split{' two' if len(panels) == 2 else ''}">{''.join(panels)}</div>"""
@@ -228,7 +228,7 @@ def page(lang, kind):
     st = DATA["statuses"]
 
     def mat_card(m):
-        return f"""<article class="card mat">{texture_svg(m['texture'])}<div class="body">
+        return f"""<article class="card mat"><img class="mat-img" src="{m['image']}" width="640" height="480" loading="lazy" alt=""><div class="body">
 <h3>{e(m['family'])}</h3><p>{e(L(m['description']))}</p>
 <dl><dt>{L(T('Do walidacji','To be validated'))}</dt><dd>{e(L(m['target_properties']))}</dd>
 <dt>{L(T('Potencjalny obszar','Potential area'))}</dt><dd>{e(L(m['intended_applications']))}</dd></dl>
@@ -351,6 +351,9 @@ def page(lang, kind):
   </div>
   <p class="badge">{L(T('Badania i rozwój – projekt w toku','Research and development – work in progress'))}</p>
  </div>
+
+ <figure class="hero-samples"><img src="/assets/img/materials/samples-1800.webp" srcset="/assets/img/materials/samples-900.webp 900w, /assets/img/materials/samples-1800.webp 1800w" sizes="(min-width: 1240px) 1140px, 100vw" width="1800" height="560" alt="{L(T('Wizualizacja 3D: rząd próbek schodkowych z różnymi wykończeniami powierzchni','3D visualisation: a row of stepped samples with different surface finishes'))}">
+  <figcaption>{L(T('Wizualizacja koncepcyjna 3D, nie zdjęcie produktów','Conceptual 3D visualisation, not a product photo'))}</figcaption></figure>
 </div></section>
 
 <!-- 02 Why -->
@@ -396,7 +399,7 @@ def page(lang, kind):
   <div class="grid g4">{rest}</div>
   <p class="note" style="margin-top:1.5rem">{L(T('Exploratory Research: w dłuższej perspektywie rozważamy również materiały mineralne i geopolimerowe oraz układy fenolowe i hybrydowe utwardzanie.','Exploratory Research: in the longer term we are also looking at mineral and geopolymer materials, phenolic systems and hybrid curing.'))}</p>
  </details>
- <p class="note" style="margin-top:1.5rem">{L(T('Grafiki kart to umowne oznaczenia, nie mikrostruktura ani wygląd materiału.','Card graphics are symbolic, not the microstructure or appearance of a material.'))}</p>
+ <p class="note" style="margin-top:1.5rem">{L(T('Obrazy kart to koncepcyjne wizualizacje 3D: ta sama próbka schodkowa z umownym wykończeniem powierzchni. Nie pokazują rzeczywistego wyglądu, koloru ani mikrostruktury materiałów.','Card images are conceptual 3D visualisations: the same stepped sample with a symbolic surface finish. They do not show the real appearance, colour or microstructure of the materials.'))}</p>
 </div></section>
 
 <!-- 05 Applications -->
