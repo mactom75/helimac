@@ -358,8 +358,7 @@ def page(lang, kind):
     progs = "".join(f'<li><strong>{e(p["name"])}</strong> – {e(p[lang])}</li>' for p in DATA["research_programmes"])
 
     decl = [("≤ 300 000 cP", T("deklarowana maksymalna lepkość materiału", "declared maximum material viscosity")),
-            ("50 µm", T("deklarowane ustawienie wysokości warstwy", "declared layer height setting")),
-            (L(T("od 999 USD", "from $999")), T("zapowiedziana cena przedsprzedażowa wersji monochromatycznej (MSRP 1 999 USD)", "announced pre-order price of the monochrome version (MSRP $1,999)"))]
+            ("50 µm", T("deklarowane ustawienie wysokości warstwy", "declared layer height setting"))]
     decl_html = "".join(f'<div class="decl-item"><span class="decl-val">{v}</span><span class="decl-lbl">{e(L(t))}</span></div>' for v, t in decl)
 
     ICON = {
@@ -433,18 +432,10 @@ def page(lang, kind):
 <section class="tone" id="{A('przelom')}" aria-labelledby="br-h"><div class="wrap">
  <p class="kicker">{L(T('Dlaczego LMS jest przełomem?','Why is LMS a breakthrough?'))}</p>
  <h2 id="br-h">{L(T('Technologia klasy przemysłowej w zasięgu znacznie większej liczby użytkowników.','Industrial-class technology within reach of far more users.'))}</h2>
- <div class="two-col">
-  <div>
+  <div class="one-col">
    <p>{L(T('Druk 3D jest obecny w domach i firmach od lat. Drukarki FDM oraz żywiczne umożliwiły szybkie tworzenie modeli, prototypów i części użytkowych. Jednak wiele klasycznych procesów żywicznych wymaga materiałów, które łatwo rozpływają się między warstwami. To ogranicza swobodę formulacji – szczególnie gdy chcemy użyć bardzo lepkich oligomerów, dużego udziału napełniaczy lub specyficznych kompozytów.','3D printing has been in homes and businesses for years. FDM and resin printers made models, prototypes and functional parts quick to produce. Yet many conventional resin processes need materials that flow easily between layers. That limits formulation freedom – especially for very viscous oligomers, high filler loadings or specific composites.'))}</p>
-   <p>{L(T('Przemysł opracował już metody przetwarzania takich materiałów, m.in. VLM i Hot Lithography. Zmianą jest pojawianie się zapowiedzi urządzeń w cenach zbliżonych do zaawansowanego sprzętu desktopowego. Jeśli te zapowiedzi się spełnią, dostęp do technicznych fotopolimerów wyraźnie się poszerzy.','Industry has already developed ways to process such materials, including VLM and Hot Lithography. What is changing is that devices are being announced at prices close to advanced desktop equipment. If those announcements are fulfilled, access to engineering photopolymers will widen considerably.'))}</p>
+   <p>{L(T('Przemysł opracował już metody przetwarzania takich materiałów, m.in. VLM i Hot Lithography. Zmianą jest pojawianie się kompaktowych urządzeń stacjonarnych, które mają pracować z takimi materiałami. Dzięki temu techniczne fotopolimery mogą trafić do znacznie szerszego grona użytkowników – a to otwiera pole dla nowych materiałów.','Industry has already developed ways to process such materials, including VLM and Hot Lithography. What is changing is the arrival of compact desktop devices designed to work with such materials. This can bring engineering photopolymers to a much wider group of users – and opens room for new materials.'))}</p>
   </div>
-  <div class="access" aria-label="{L(T('Bariera wejścia','Barrier to entry'))}">
-   <div class="access-col"><p class="access-k">{L(T('Dotąd','Until now'))}</p><p class="access-v">{L(T('Instalacje przemysłowe','Industrial installations'))}</p><p>{L(T('Wysokolepkie fotopolimery przetwarzane w systemach przemysłowych (np. VLM, Hot Lithography).','High-viscosity photopolymers processed on industrial systems (e.g. VLM, Hot Lithography).'))}</p></div>
-   <div class="access-arrow" aria-hidden="true"></div>
-   <div class="access-col hot"><p class="access-k">{L(T('Zapowiedzi 2026','Announced in 2026'))}</p><p class="access-v">{L(T('od 999 do 2 299 USD','$999 to $2,299'))}</p><p>{L(T('Zapowiadane urządzenia LMS: cena przedsprzedażowa wersji monochromatycznej i MSRP wersji kolorowej','Announced LMS devices: pre-order price of the monochrome version and MSRP of the colour version'))}<sup><a href="#{L(T('zr-1','src-1'))}">[1]</a></sup>.</p></div>
-   <p class="access-note">{L(T('Różne urządzenia, zakresy i wyposażenie – to nie jest porównanie 1:1 ani wyliczenie oszczędności.','Different devices, scope and equipment – not a like-for-like comparison or a calculated saving.'))}</p>
-  </div>
- </div>
  <p class="callout big">{L(T('Nie tylko jaki kształt możemy wykonać, ale jakie właściwości będzie miał gotowy przedmiot.','Not just what shape we can make, but what properties the finished part will have.'))}</p>
 
  <h3 id="{A('zastosowania')}" class="sub-h">{L(T('Cztery nowe grupy użytkowników','Four new groups of users'))}</h3>
@@ -542,7 +533,7 @@ def page(lang, kind):
 </div></section>"""
 
     sources_html = "" if kind != "materials" else f""" <div class="sources"><strong>{L(T('Źródła','Sources'))}</strong><ol>
-  <li id="{L(T('zr-1','src-1'))}">{L(T('Deklaracje producenta zapowiadanej platformy LMS: maksymalna lepkość materiału do 300 000 cP oraz ceny przedsprzedażowe i MSRP (LB1: 999 / 1 999 USD; LC1: 1 299 / 2 299 USD) – strona producenta, stan na 1.12.2026; ustawienie wysokości warstwy 50 µm – artykuł producenta z 5.11.2026.','Manufacturer declarations for an announced LMS platform: maximum material viscosity up to 300,000 cP and pre-order prices and MSRP (LB1: $999 / $1,999; LC1: $1,299 / $2,299) – manufacturer website, as of 1 Dec 2026; 50 µm layer height setting – manufacturer article of 5 Nov 2026.'))} {L(T('Punkt odniesienia, nie partnerstwo ani potwierdzona kompatybilność.','Reference only, not a partnership or confirmed compatibility.'))}</li>
+  <li id="{L(T('zr-1','src-1'))}">{L(T('Deklaracje producenta zapowiadanej platformy LMS: maksymalna lepkość materiału do 300 000 cP – strona producenta, stan na 1.12.2026; ustawienie wysokości warstwy 50 µm – artykuł producenta z 5.11.2026.','Manufacturer declarations for an announced LMS platform: maximum material viscosity up to 300,000 cP – manufacturer website, as of 1 Dec 2026; 50 µm layer height setting – manufacturer article of 5 Nov 2026.'))} {L(T('Punkt odniesienia, nie partnerstwo ani potwierdzona kompatybilność.','Reference only, not a partnership or confirmed compatibility.'))}</li>
   <li id="{L(T('zr-2','src-2'))}">{L(T('Przykład odrębnej technologii VLM','Example of a separate technology, VLM'))}: <a href="{SOURCE_VLM}">{SOURCE_VLM}</a></li>
  </ol></div>"""
     disc_html = f""" <p>{L(T('HELIMAC MATERIALS to niezależna inicjatywa badawczo-rozwojowa. Strona ma charakter informacyjny; nie prowadzimy sprzedaży. Nazwy producentów i technologii służą wyłącznie opisowi.','HELIMAC MATERIALS is an independent research and development initiative. This website is for information only; nothing is offered for sale. Manufacturer and technology names are used for description only.'))}</p>""" if kind != "project" else ""
