@@ -127,9 +127,9 @@ NAV = [("przelom", "breakthrough", T("Przełom", "Breakthrough")),
        ("technologia", "technology", T("Technologia", "Technology")),
        ("materialy", "materials", T("Materiały", "Materials")),
        ("zastosowania", "applications", T("Zastosowania", "Applications")),
-       ("badania", "research", T("R&D", "R&D")),
+       ("badania", "research", T("Badania", "R&D")),
        ("roadmapa", "roadmap", T("Roadmapa", "Roadmap")),
-       ("faq", "faq", T("FAQ", "FAQ")),
+       ("faq", "faq", T("Pytania", "FAQ")),
        ("dokumentacja", "docs", T("Dokumentacja", "Docs")),
        ("kontakt", "contact", T("Kontakt", "Contact"))]
 
@@ -156,7 +156,7 @@ def home_main(lang, L):
         panels.append(f"""<a class="panel panel-project" href="{prj}">
   <img class="panel-bg" src="{IMG}od-dolu-noc.webp" srcset="{IMG}od-dolu-noc-700.webp 700w, {IMG}od-dolu-noc.webp 1400w" sizes="(min-width: 860px) 50vw, 100vw" width="1400" height="1050" alt="">
   <div class="panel-txt">
-   <p class="panel-tag">{L(T('Projekt open source','Open-source project'))}</p>
+   <p class="panel-tag">{L(T('Otwarty projekt','Open-source project'))}</p>
    <h2>HELIMAC<span>{L(T('projekt','project'))}</span></h2>
    <p>{L(T('Przewidywany otwarty projekt jednoosobowego pojazdu latającego typu śmigłowiec. Kontynuacja koncepcji HeliMac z lat 2013–2015.','A planned open-source single-seat helicopter-type flying vehicle. A continuation of the HeliMac concept from 2013–2015.'))}</p>
    <span class="btn btn-ghost">{enter}</span>
@@ -166,7 +166,7 @@ def home_main(lang, L):
     panels.append(f"""<a class="panel panel-materials" href="{mat}">
   <img class="panel-bg" src="/assets/img/materials/samples-panel.webp" width="1140" height="750" alt="">
   <div class="panel-txt">
-   <p class="panel-tag">Advanced Photopolymers &amp; Composites</p>
+   <p class="panel-tag">{L(T('Zaawansowane fotopolimery i kompozyty','Advanced Photopolymers &amp; Composites'))}</p>
    <h2>Materials<span>{L(T('druk 3D','3D printing'))}</span></h2>
    <p>{L(T('Wysokolepkie fotopolimery utwardzane światłem UV i kompozyty do druku 3D w technologii LMS.','High-viscosity UV-curable photopolymers and composites for 3D printing with LMS technology.'))}</p>
    <span class="btn btn-primary">{enter}</span>
@@ -184,7 +184,7 @@ def project_main(lang, L):
            ("z-boku", T("Widok z boku: siedzisko jak w gokarcie.", "Side view: a go-kart style seat."))]
     gal_html = "".join(f'<figure><img src="{IMG}{f}-700.webp" srcset="{IMG}{f}-700.webp 700w, {IMG}{f}.webp 1400w" sizes="(min-width: 860px) 600px, 100vw" loading="lazy" alt="{e(L(c))}"><figcaption>{e(L(c))}</figcaption></figure>' for f, c in gal)
     return f"""<section class="hero hero-photo"><img class="hero-photo-bg" src="{IMG}od-dolu-noc.webp" srcset="{IMG}od-dolu-noc-700.webp 700w, {IMG}od-dolu-noc.webp 1400w" sizes="100vw" width="1400" height="1050" alt=""><div class="wrap">
- <p class="kicker">{L(T('Projekt open source','Open-source project'))}</p>
+ <p class="kicker">{L(T('Otwarty projekt','Open-source project'))}</p>
  <h1>{L(T('HELIMAC – jednoosobowy pojazd latający','HELIMAC – a single-seat flying vehicle'))}</h1>
  <p class="lead">{L(T('Przewidywany otwarty projekt (open source) jednoosobowego pojazdu latającego typu śmigłowiec. To kontynuacja koncepcji HeliMac, nad którą Tomasz Maciąg pracował w latach 2013–2015 – tym razem jako jednoosobowy pojazd typu śmigłowiec.','A planned open-source project of a single-seat helicopter-type flying vehicle. It continues the HeliMac concept Tomasz Maciąg worked on in 2013–2015 – this time as a single-seat helicopter-type vehicle.'))}</p>
  <p class="badge">{L(T('Projekt w przygotowaniu','Project in preparation'))}</p>
@@ -224,7 +224,7 @@ def page(lang, kind):
         desc = L(T("HELIMAC z Bydgoszczy: otwarty projekt jednoosobowego pojazdu latającego oraz HELIMAC MATERIALS – wysokolepkie fotopolimery i kompozyty do druku 3D LMS.",
                    "HELIMAC, Bydgoszcz: an open-source single-seat flying vehicle project and HELIMAC MATERIALS – high-viscosity photopolymers and composites for LMS 3D printing."))
     if kind == "project":
-        title = L(T("HELIMAC – projekt | Jednoosobowy pojazd latający, open source", "HELIMAC – project | Single-seat flying vehicle, open source"))
+        title = L(T("HELIMAC – projekt | Jednoosobowy pojazd latający – otwarty projekt", "HELIMAC – project | Single-seat flying vehicle, open source"))
         desc = L(T("Przewidywany otwarty projekt jednoosobowego pojazdu typu śmigłowiec – kontynuacja koncepcji HeliMac z lat 2013–2015.",
                    "A planned open-source single-seat helicopter-type vehicle – a continuation of the HeliMac concept from 2013–2015."))
     st = DATA["statuses"]
@@ -241,7 +241,7 @@ def page(lang, kind):
 
     HOME = "/" if lang == "pl" else "/en/"
     brand_sub = {"materials": '<span>MATERIALS<small>' + L(T('druk 3D', '3D printing')) + '</small></span>',
-                 "project": '<span>' + L(T('PROJEKT', 'PROJECT')) + '<small>open source</small></span>'}.get(kind, "")
+                 "project": '<span>' + L(T('PROJEKT', 'PROJECT')) + '<small>' + L(T('otwarty projekt', 'open source')) + '</small></span>'}.get(kind, "")
     MAT = HOME + "materials/"
     gnav = [(HOME, T("Start", "Home"), kind == "home")]
     if SHOW_PROJECT:
@@ -411,7 +411,7 @@ def page(lang, kind):
 <!-- Hero -->
 <section class="hero hero-grid-bg"><div class="wrap">
  <div class="hero-solo">
-  <p class="kicker">HELIMAC MATERIALS – Advanced Photopolymers &amp; Composites</p>
+  <p class="kicker">HELIMAC MATERIALS – {L(T('zaawansowane fotopolimery i kompozyty','Advanced Photopolymers &amp; Composites'))}</p>
   <h1>{L(T('Druk 3D wkracza w erę materiałów funkcjonalnych.','3D printing enters the age of functional materials.'))}</h1>
   <p class="lead">{L(T('Rozwijamy wysokolepkie fotopolimery i kompozyty z myślą o nowej generacji druku 3D. Chcemy, by materiały techniczne stały się dostępne nie tylko dla wielkiego przemysłu, lecz także dla konstruktorów, małych firm, pracowni i twórców.','We develop high-viscosity photopolymers and composites for the emerging generation of 3D printing. Our ambition is to make engineering materials accessible to workshops, makers, small businesses and research teams – not just large industrial facilities.'))}</p>
   <div class="cta-row">
@@ -434,7 +434,7 @@ def page(lang, kind):
  <h2 id="br-h">{L(T('Technologia klasy przemysłowej w zasięgu znacznie większej liczby użytkowników.','Industrial-class technology within reach of far more users.'))}</h2>
   <div class="one-col">
    <p>{L(T('Druk 3D jest obecny w domach i firmach od lat. Drukarki FDM oraz żywiczne umożliwiły szybkie tworzenie modeli, prototypów i części użytkowych. Jednak wiele klasycznych procesów żywicznych wymaga materiałów, które łatwo rozpływają się między warstwami. To ogranicza swobodę formulacji – szczególnie gdy chcemy użyć bardzo lepkich oligomerów, dużego udziału napełniaczy lub specyficznych kompozytów.','3D printing has been in homes and businesses for years. FDM and resin printers made models, prototypes and functional parts quick to produce. Yet many conventional resin processes need materials that flow easily between layers. That limits formulation freedom – especially for very viscous oligomers, high filler loadings or specific composites.'))}</p>
-   <p>{L(T('Przemysł opracował już metody przetwarzania takich materiałów, m.in. VLM i Hot Lithography. Zmianą jest pojawianie się kompaktowych urządzeń stacjonarnych, które mają pracować z takimi materiałami. Dzięki temu techniczne fotopolimery mogą trafić do znacznie szerszego grona użytkowników – a to otwiera pole dla nowych materiałów.','Industry has already developed ways to process such materials, including VLM and Hot Lithography. What is changing is the arrival of compact desktop devices designed to work with such materials. This can bring engineering photopolymers to a much wider group of users – and opens room for new materials.'))}</p>
+   <p>{L(T('Przemysł opracował już metody przetwarzania takich materiałów, m.in. VLM i litografię na gorąco. Zmianą jest pojawianie się kompaktowych urządzeń stacjonarnych, które mają pracować z takimi materiałami. Dzięki temu techniczne fotopolimery mogą trafić do znacznie szerszego grona użytkowników – a to otwiera pole dla nowych materiałów.','Industry has already developed ways to process such materials, including VLM and Hot Lithography. What is changing is the arrival of compact desktop devices designed to work with such materials. This can bring engineering photopolymers to a much wider group of users – and opens room for new materials.'))}</p>
   </div>
  <p class="callout big">{L(T('Nie tylko jaki kształt możemy wykonać, ale jakie właściwości będzie miał gotowy przedmiot.','Not just what shape we can make, but what properties the finished part will have.'))}</p>
 
@@ -450,7 +450,7 @@ def page(lang, kind):
 <section id="{A('technologia')}" aria-labelledby="lms-h"><div class="wrap">
  <p class="kicker">{L(T('Technologia','Technology'))}</p>
  <h2 id="lms-h">{L(T('Czym jest LMS?','What is LMS?'))}</h2>
- <p class="lead">{L(T('LMS to <strong>Layered Membrane Stereolithography</strong>: odmiana fotopolimeryzacji, w której przezroczysta folia (membrana) tworzy zamkniętą, obracającą się pętlę. Na górze pętli nakładana jest cienka warstwa żywicy, folia przenosi ją w dół i układa na wydruku, a laser umieszczony wewnątrz pętli naświetla ją od góry przez folię. Stół przesuwa się w poziomie razem z folią, a folia wraca na górę po kolejną warstwę. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which a transparent film (membrane) forms a closed, rotating loop. A thin resin layer is applied at the top of the loop, the film carries it down and lays it onto the part, and a laser inside the loop cures it from above through the film. The table moves sideways together with the film, and the film returns to the top for the next layer. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
+ <p class="lead">{L(T('LMS (ang. <em>Layered Membrane Stereolithography</em>) to <strong>stereolitografia z warstwowym podawaniem żywicy na membranie</strong>: odmiana fotopolimeryzacji, w której przezroczysta folia (membrana) tworzy zamkniętą, obracającą się pętlę. Na górze pętli nakładana jest cienka warstwa żywicy, folia przenosi ją w dół i układa na wydruku, a laser umieszczony wewnątrz pętli naświetla ją od góry przez folię. Stół przesuwa się w poziomie razem z folią, a folia wraca na górę po kolejną warstwę. Żywica nie musi sama rozlewać się w kadzi, dlatego proces może pracować z materiałami o konsystencji pasty.','LMS stands for <strong>Layered Membrane Stereolithography</strong>: a form of photopolymerisation in which a transparent film (membrane) forms a closed, rotating loop. A thin resin layer is applied at the top of the loop, the film carries it down and lays it onto the part, and a laser inside the loop cures it from above through the film. The table moves sideways together with the film, and the film returns to the top for the next layer. The resin never has to level by itself in a vat, so the process can handle paste-like materials.'))}</p>
  <div class="diagram lms"><figure class="lms-fig">{lms_svg}</figure><ol class="lms-steps">{steps_html}</ol></div>
  <p class="note">{L(T('Schemat poglądowy zasady działania, nie rysunek techniczny konkretnego urządzenia. Po druku: oczyszczenie, suszenie i dotwardzanie zgodnie z instrukcją materiału.','Illustrative diagram of the principle, not a technical drawing of a specific machine. After printing: cleaning, drying and post-curing according to the material instructions.'))}</p>
 
@@ -479,7 +479,7 @@ def page(lang, kind):
 
 <!-- R&D -->
 <section id="{A('badania')}" aria-labelledby="rd-h"><div class="wrap">
- <p class="kicker">{L(T('R&D','R&D'))}</p>
+ <p class="kicker">{L(T('Badania i rozwój','R&D'))}</p>
  <h2 id="rd-h">{L(T('Od hipotezy do danych.','From hypothesis to data.'))}</h2>
  <p class="lead">{L(T('Badamy reologię (lepkość, tiksotropię, rozrzedzanie ścinaniem), fotoutwardzanie, dyspersję napełniaczy, skurcz, stabilność wymiarową i właściwości mechaniczne po wydruku. Nie publikujemy niezmierzonych wartości jako specyfikacji. Docelowo dla każdej formulacji chcemy udostępniać wyniki z określonych warunków prób.','Our work investigates rheology (viscosity, thixotropy, shear-thinning), photocuring, filler dispersion, shrinkage, dimensional stability and post-print mechanical properties. We do not publish unmeasured values as specifications. For every formulation we aim to publish results under defined test conditions.'))}</p>
  <ol class="process">{proc_html}</ol>
@@ -500,7 +500,7 @@ def page(lang, kind):
 
 <!-- FAQ -->
 <section class="tone" id="faq" aria-labelledby="faq-h"><div class="wrap">
- <p class="kicker">FAQ</p>
+ <p class="kicker">{L(T('Pytania i odpowiedzi','FAQ'))}</p>
  <h2 id="faq-h">{L(T('Najczęstsze pytania','Frequently asked questions'))}</h2>
  <div class="faq">{faq_html}</div>
 </div></section>
@@ -523,7 +523,7 @@ def page(lang, kind):
   <div class="field"><label for="f-name">{L(T('Imię','Name'))} <span class="opt">({L(T('opcjonalnie','optional'))})</span></label><input id="f-name" name="name" type="text" autocomplete="given-name"></div>
   <div class="field"><label for="f-company">{L(T('Firma','Company'))} <span class="opt">({L(T('opcjonalnie','optional'))})</span></label><input id="f-company" name="company" type="text" autocomplete="organization"></div>
   <div class="field"><label for="f-topic">{L(T('Zainteresowanie','Interest'))}</label><select id="f-topic" name="topic">
-   <option>{L(T('Testowanie materiałów','Material testing'))}</option><option>{L(T('Współpraca R&D','R&D collaboration'))}</option><option>{L(T('Materiały','Materials'))}</option><option>{L(T('Informacje','Information'))}</option></select></div>
+   <option>{L(T('Testowanie materiałów','Material testing'))}</option><option>{L(T('Współpraca badawcza','R&D collaboration'))}</option><option>{L(T('Materiały','Materials'))}</option><option>{L(T('Informacje','Information'))}</option></select></div>
   <div class="field"><label for="f-msg">{L(T('Wiadomość','Message'))}</label><textarea id="f-msg" name="message"></textarea></div>
   <label class="check"><input type="checkbox" name="updates" id="f-updates"> {L(T('Chcę otrzymywać informacje o postępach projektu (dobrowolnie, możesz zrezygnować w każdej chwili).','I would like to receive project updates (optional, you can opt out at any time).'))}</label>
   <p class="note" style="margin:0">{L(T('Formularz otworzy Twój program pocztowy z gotową wiadomością do '+EMAIL+'. Strona nie zapisuje ani nie wysyła danych. Twój adres i treść wiadomości wykorzystamy tylko do odpowiedzi oraz, jeśli zaznaczysz zgodę, do wysyłania informacji o postępach.','The form opens your e-mail app with a ready message to '+EMAIL+'. This website does not store or send any data. We use your address and message only to reply and, if you tick the box, to send project updates.'))}</p>
